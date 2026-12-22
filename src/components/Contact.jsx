@@ -1,126 +1,116 @@
 import { useState } from 'react';
-import SocialLinks from './SocialLinks';
+import { ArrowRight, ArrowUpRight, Button, Container, GithubIcon, InstagramIcon, LinkedInIcon, MailIcon } from './ui';
+import { links } from '../data';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
+const channels = [
+  { label: 'Email', value: links.emailAddress, href: links.email, icon: <MailIcon size={17} /> },
+  { label: 'LinkedIn', value: 'in/anshhkw', href: links.linkedin, icon: <LinkedInIcon size={17} />, external: true },
+  { label: 'GitHub', value: 'anshukw', href: links.github, icon: <GithubIcon size={17} />, external: true },
+  { label: 'Instagram', value: '@anshhu04', href: links.instagram, icon: <InstagramIcon size={17} />, external: true },
+];
+
+const field =
+  'w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-[15px] text-ink placeholder:text-quiet transition-[border-color,box-shadow,background-color] duration-150 hover:border-white/25 focus:border-ink focus:bg-white/[0.06] focus:outline-none focus:ring-4 focus:ring-white/10';
+
+function Field({ label, children }) {
+  return (
+    <label className="flex flex-col gap-1.5">
+      <span className="text-[13px] font-medium text-ink">{label}</span>
+      {children}
+    </label>
+  );
+}
+
 export default function Contact() {
-  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus('sending');
-
     try {
-      const formData = new FormData(e.target);
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setStatus('success');
-        e.target.reset();
-        setTimeout(() => setStatus('idle'), 5000); // Reset after 5s
-      } else {
-        setStatus('error');
-      }
-    } catch (error) {
-      console.error('Submission error:', error);
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'Submission failed');
+      setStatus('success');
+      form.reset();
+    } catch (err) {
+      console.error('Contact form:', err);
       setStatus('error');
     }
   };
 
   return (
-    <section
-      id="contact"
-      className="flex flex-col items-center justify-center text-center px-5 md:px-[10%] py-[100px]"
-    >
-      <h2 className="text-[2.5rem] font-bold mb-16 font-heading text-gray-900 dark:text-white">
-        Get In Touch
-      </h2>
-
-      <div className="w-full max-w-[600px] mx-auto flex flex-col gap-6">
-        <p className="text-lg text-gray-600 dark:text-slate-300">
-          Want to get in touch? Just fill out the form below.
-        </p>
-
-        <form
-          onSubmit={handleSubmit}
-          className="max-w-[600px] mx-auto flex flex-col w-full"
-        >
-          <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
-
-          <div className="flex flex-col mb-4 relative">
-            <label htmlFor="name" className="sr-only">Your Name</label>
-            <input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              required
-              className="rounded-lg p-5 text-base transition-all duration-400 ease-custom focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(59,130,246,0.2)] bg-gray-50 dark:bg-white/5 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-white"
-            />
-          </div>
-
-          <div className="flex flex-col mb-4 relative">
-            <label htmlFor="email" className="sr-only">Your Email</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              required
-              className="rounded-lg p-5 text-base transition-all duration-400 ease-custom focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(59,130,246,0.2)] bg-gray-50 dark:bg-white/5 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-white"
-            />
-          </div>
-
-          <div className="flex flex-col mb-4 relative">
-            <label htmlFor="message" className="sr-only">Your Message</label>
-            <textarea
-              id="message"
-              rows="5"
-              name="message"
-              placeholder="Your Message"
-              required
-              className="rounded-lg p-5 text-base transition-all duration-400 ease-custom focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(59,130,246,0.2)] resize-y bg-gray-50 dark:bg-white/5 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-white"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={status === 'sending'}
-            className="w-full py-4 px-9 rounded-lg font-semibold text-base transition-all duration-400 ease-custom btn-primary-gradient border-none disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(59,130,246,0.3)] disabled:hover:translate-y-0 disabled:hover:shadow-none"
-          >
-            {status === 'sending' ? (
-              <span className="flex items-center justify-center gap-2">
-                <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Sending...
-              </span>
-            ) : (
-              'Send Message'
-            )}
-          </button>
-
-          {/* Feedback Messages */}
-          {status === 'success' && (
-            <div className="mt-4 p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-600 dark:text-green-400 text-sm font-medium transition-all duration-300">
-              Message sent successfully! I'll get back to you soon.
+    <section id="contact" aria-labelledby="contact-title" className="py-[72px] md:py-24 lg:py-32">
+      <Container>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div data-reveal className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
+              <h2 id="contact-title" className="font-display text-[34px] leading-[1.05] md:text-[44px] lg:text-[56px]">
+                Let's build something reliable.
+              </h2>
+              <p className="text-[17px] font-medium leading-[1.4] text-muted md:text-xl">
+                Hiring for a full-stack or backend role, or need an API built? Send a message and I'll get back to you.
+              </p>
             </div>
-          )}
-          {status === 'error' && (
-            <div className="mt-4 p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-sm font-medium transition-all duration-300">
-              Oops! Something went wrong. Please try again or email me directly.
-            </div>
-          )}
-        </form>
-      </div>
 
-      <SocialLinks />
+            <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
+              {channels.map((c) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="btn group flex items-center gap-3 rounded-xl bg-surface px-4 py-3.5 no-underline shadow-lift hover:shadow-float"
+                  >
+                    <span className="grid size-9 place-items-center rounded-lg bg-chip text-ink">{c.icon}</span>
+                    <span className="flex min-w-0 flex-col gap-1 leading-none">
+                      <span className="text-[12px] text-muted">{c.label}</span>
+                      <span className="truncate text-[14px] font-medium text-ink">{c.value}</span>
+                    </span>
+                    <span className="ml-auto text-quiet transition-colors group-hover:text-ink">
+                      <ArrowUpRight size={14} />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div data-reveal style={{ '--i': 1 }} className="rounded-3xl bg-plate p-2 shadow-well">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-[18px] bg-surface p-6 shadow-raised md:p-8">
+              <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+              <input type="hidden" name="subject" value="New message from your portfolio" />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Field label="Name">
+                  <input id="contact-name" name="name" type="text" required autoComplete="name" placeholder="Your name" className={`${field} h-11`} />
+                </Field>
+                <Field label="Email">
+                  <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={`${field} h-11`} />
+                </Field>
+              </div>
+              <Field label="Message">
+                <textarea id="contact-message" name="message" rows="6" required placeholder="Tell me about the role or project" className={`${field} min-h-[150px] resize-y py-3`} />
+              </Field>
+              <Button type="submit" size="lg" disabled={status === 'sending'} className="mt-1 w-full">
+                {status === 'sending' ? 'Sending…' : 'Send message'}
+                {status !== 'sending' && <ArrowRight />}
+              </Button>
+              <div aria-live="polite" className="empty:hidden">
+                {status === 'success' && (
+                  <p className="rounded-xl bg-ok-bg px-4 py-3 text-[14px] font-medium text-ok">Message sent. I'll get back to you soon.</p>
+                )}
+                {status === 'error' && (
+                  <p className="rounded-xl bg-[#FF65681A] px-4 py-3 text-[14px] font-medium text-[#FF6568]">
+                    Something went wrong. Please try again, or email me directly.
+                  </p>
+                )}
+              </div>
+            </form>
+          </div>
+        </div>
+      </Container>
     </section>
   );
 }
