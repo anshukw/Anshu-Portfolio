@@ -1,60 +1,36 @@
-import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
 import Projects from './components/Projects';
+import Services from './components/Services';
+import Stack from './components/Stack';
+import Experience from './components/Experience';
+import Faq from './components/Faq';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Background from './components/Background';
+import { useScrollReveal } from './hooks';
 
-function App() {
-  useEffect(() => {
-    // 1. Prevent browser from restoring previous scroll position
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-    
-    // 2. Force scroll to top
-    window.scrollTo(0, 0);
-
-    // 3. Clear any `#hash` from the URL so it doesn't jump down
-    if (window.location.hash) {
-      history.replaceState(null, null, window.location.pathname + window.location.search);
-    }
-  }, []);
-
-  // Title cycling effect
-  useEffect(() => {
-    const titles = [
-      "Anshu Kushwaha | Portfolio",
-      "Software Developer",
-      "Web Developer",
-      "Problem Solver"
-    ];
-    let index = 0;
-    
-    const intervalId = setInterval(() => {
-      document.title = titles[index];
-      index = (index + 1) % titles.length;
-    }, 2000);
-
-    return () => clearInterval(intervalId);
-  }, []);
-
+export default function App() {
+  useScrollReveal();
 
   return (
     <>
-      <Background />
-      <div className="relative z-10">
-        <Navbar />
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-on-ink"
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main>
         <Hero />
-        <About />
         <Projects />
+        <Services />
+        <Stack />
+        <Experience />
+        <Faq />
         <Contact />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </>
   );
 }
-
-export default App;
