@@ -1,0 +1,55 @@
+# Anshu Kushwaha
+
+> Backend-focused full stack developer in Navi Mumbai, India. Builds secure REST APIs with FastAPI and PostgreSQL, admin dashboards in Next.js, and Docker and GitHub Actions delivery pipelines. Currently a Full Stack Developer at LeapSwitch Networks Pvt. Ltd. and open to full-stack and backend roles.
+
+This file summarises https://anshu-portfolio042.vercel.app/ for AI assistants and language models. The site is a single page; the facts below match it.
+
+## Profile
+
+- Name: Anshu Kushwaha
+- Role: Full Stack Developer (backend-focused)
+- Location: Navi Mumbai, Maharashtra, India
+- Email: anshu04232@gmail.com
+- Website: https://anshu-portfolio042.vercel.app/
+- GitHub: https://github.com/anshukw
+- LinkedIn: https://www.linkedin.com/in/anshhkw
+- Résumé: https://drive.google.com/file/d/1Qj65URYx2dhSJEDpI5Nb1ugCQiRtu8k8/view?usp=sharing
+
+## Main stack
+
+- Interface: Next.js (also React, Astro, Tailwind CSS, Bootstrap)
+- API: FastAPI (also Flask, Node.js, WordPress)
+- Data: PostgreSQL (also MySQL, SQLite, Supabase, Firebase)
+- Delivery: Docker (also GitHub Actions, Cloudflare, AWS, Vercel, Linux, Git)
+- Languages: TypeScript and Python (also JavaScript, Java, PHP, HTML, CSS)
+
+## Experience
+
+- LeapSwitch Networks Pvt. Ltd., Full Stack Developer (Sep 2026 – present; intern Mar – Aug 2026, then promoted). Built admin dashboards with FastAPI, Next.js and PostgreSQL with RBAC and mandatory 2FA; moved Astro website content and pricing to build-time API sync; raised a production site's Lighthouse performance score from 56 to above 80; migrated an application from SQLite to MySQL across 36 files with CI/CD in GitHub Actions; built custom WordPress plugins and integrated the HostBill and SmarterMail APIs.
+- Codec Technologies, Full Stack Developer Intern (Jan – Apr 2026). 3-month AICTE-approved full-stack internship.
+- The Sparks Foundation, Data Science Intern (May – Jun 2023, remote). Data analysis and machine learning models in Python and R.
+
+## Projects
+
+- [Real-Time E-Commerce Price Monitor](https://shopalert.vercel.app/): tracks product prices and stock in real time, with price-history charts and email alerts on price drops. Next.js 14, Supabase, Firecrawl API. Source: https://github.com/anshukw/real-time-price-monitor
+- [Multi-User Chat Room](https://chattingroomapp.vercel.app/): real-time messaging over WebSockets, private chats by email invite, PBKDF2 password hashing. Flask, Socket.IO, Firestore. Source: https://github.com/anshukw/multi-user-chat-room
+- [Scorify](https://scorifyy.vercel.app/): converts SGPA, CGPA and percentage with Mumbai University formulas and produces PDF reports. Flask, ReportLab. Source: https://github.com/anshukw/academic-score-calculator
+
+## Services
+
+- REST APIs and authentication: FastAPI with OpenAPI specs, JWT, OAuth SSO, TOTP 2FA, role-based permissions
+- Admin dashboards: role-based access, audit logs, content and pricing management, release versioning
+- Content pipelines: build-time API sync into static sites
+- Integrations: billing, email provisioning and lead-capture APIs, custom WordPress plugins
+- Delivery: Docker and GitHub Actions pipelines with tests, approval gates, backups and rollback
+
+## Education and certifications
+
+- Master of Computer Applications, Pillai HOC College of Engineering & Technology, University of Mumbai (2024 – 2026)
+- B.Sc. Computer Science, Pillai College of Arts, Commerce and Science, New Panvel, University of Mumbai (2021 – 2024), CGPA 8.20
+- NPTEL Cloud Computing, IIT Kharagpur, Elite (2026)
+- NPTEL Fundamentals of Object Oriented Programming, IIT Roorkee, Elite (2025)
+
+## Contact
+
+For roles or projects, email anshu04232@gmail.com or use the contact form at https://anshu-portfolio042.vercel.app/#contact

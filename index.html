@@ -1,40 +1,193 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Primary Meta Tags -->
-    <title>Anshu Kushwaha</title>
-    <meta name="title" content="Anshu Kushwaha | Software Developer" />
-    <meta name="description" content="Anshu Kushwaha - Innovative Software Developer & Web Developer creating scalable, efficient applications with an emphasis on clean code and performance." />
-    <meta name="keywords" content="Anshu Kushwaha, Software Developer, Web Developer, React Developer, Frontend Developer, Portfolio, Tech Enthusiast" />
+
+    <!-- Primary -->
+    <title>Anshu Kushwaha – Full Stack Developer in Navi Mumbai | FastAPI, Next.js</title>
+    <meta name="description" content="Anshu Kushwaha is a backend-focused full stack developer in Navi Mumbai, India, building secure REST APIs with FastAPI and PostgreSQL, admin dashboards in Next.js, and Docker CI/CD pipelines." />
+    <meta name="keywords" content="Anshu Kushwaha, Anshu Kushwaha developer, Anshu Kushwaha portfolio, full stack developer Navi Mumbai, backend developer Mumbai, FastAPI developer, Next.js developer, PostgreSQL, Docker, GitHub Actions, React developer India" />
     <meta name="author" content="Anshu Kushwaha" />
-    <meta name="theme-color" content="#0f172a" />
-    <meta name="robots" content="index, follow" />
-    <meta name="language" content="English" />
+    <meta name="creator" content="Anshu Kushwaha" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://anshu-portfolio042.vercel.app/" />
+    <meta name="theme-color" content="#0F0F0F" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
+    <!-- Location -->
+    <meta name="geo.region" content="IN-MH" />
+    <meta name="geo.placename" content="Navi Mumbai" />
+
+    <!-- Google Search Console: paste your verification code below, then uncomment -->
+    <!-- <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -->
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- For AI assistants -->
+    <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://anshu-portfolio042.vercel.app/" />
-    <meta property="og:title" content="Anshu Kushwaha | Software Developer" />
-    <meta property="og:description" content="Anshu Kushwaha - Innovative Software Developer & Web Developer creating scalable, efficient applications with an emphasis on clean code and performance." />
-    <meta property="og:image" content="https://anshu-portfolio042.vercel.app/preview.png" />
-    <meta property="og:site_name" content="Anshu Kushwaha Portfolio" />
+    <meta property="og:site_name" content="Anshu Kushwaha" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Anshu Kushwaha – Full Stack Developer in Navi Mumbai" />
+    <meta property="og:description" content="Backend-focused full stack developer building secure REST APIs, admin dashboards and Docker CI/CD pipelines with FastAPI, Next.js and PostgreSQL." />
+    <meta property="og:image" content="https://anshu-portfolio042.vercel.app/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://anshu-portfolio042.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anshu Kushwaha, Full Stack Developer: FastAPI, Next.js, PostgreSQL, Docker" />
+    <meta property="profile:first_name" content="Anshu" />
+    <meta property="profile:last_name" content="Kushwaha" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://anshu-portfolio042.vercel.app/" />
-    <meta property="twitter:title" content="Anshu Kushwaha | Software Developer" />
-    <meta property="twitter:description" content="Anshu Kushwaha - Innovative Software Developer & Web Developer creating scalable, efficient applications with an emphasis on clean code and performance." />
-    <meta property="twitter:image" content="https://anshu-portfolio042.vercel.app/preview.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://anshu-portfolio042.vercel.app/" />
+    <meta name="twitter:title" content="Anshu Kushwaha – Full Stack Developer in Navi Mumbai" />
+    <meta name="twitter:description" content="Backend-focused full stack developer building secure REST APIs, admin dashboards and Docker CI/CD pipelines with FastAPI, Next.js and PostgreSQL." />
+    <meta name="twitter:image" content="https://anshu-portfolio042.vercel.app/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Anshu Kushwaha, Full Stack Developer: FastAPI, Next.js, PostgreSQL, Docker" />
 
+    <!-- Structured data, for Google's knowledge panel and rich results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://anshu-portfolio042.vercel.app/#person",
+            "name": "Anshu Kushwaha",
+            "givenName": "Anshu",
+            "familyName": "Kushwaha",
+            "url": "https://anshu-portfolio042.vercel.app/",
+            "image": "https://anshu-portfolio042.vercel.app/og-image.jpg",
+            "jobTitle": "Full Stack Developer",
+            "description": "Backend-focused full stack developer building secure REST APIs, admin dashboards and Docker CI/CD pipelines.",
+            "email": "mailto:anshu04232@gmail.com",
+            "worksFor": { "@type": "Organization", "name": "LeapSwitch Networks Pvt. Ltd." },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Navi Mumbai",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "Pillai HOC College of Engineering & Technology" },
+              { "@type": "CollegeOrUniversity", "name": "Pillai College of Arts, Commerce and Science, New Panvel" },
+              { "@type": "CollegeOrUniversity", "name": "University of Mumbai" }
+            ],
+            "hasCredential": [
+              { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Master of Computer Applications" },
+              { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "B.Sc. Computer Science" },
+              { "@type": "EducationalOccupationalCredential", "credentialCategory": "certificate", "name": "NPTEL Cloud Computing (IIT Kharagpur), Elite" },
+              { "@type": "EducationalOccupationalCredential", "credentialCategory": "certificate", "name": "NPTEL Fundamentals of Object Oriented Programming (IIT Roorkee), Elite" }
+            ],
+            "knowsAbout": [
+              "Full stack development", "Backend development", "REST APIs", "FastAPI", "Next.js", "React",
+              "PostgreSQL", "MySQL", "Python", "TypeScript", "Docker", "GitHub Actions", "CI/CD",
+              "Authentication", "Role-based access control", "Cloudflare", "AWS", "Vercel"
+            ],
+            "sameAs": [
+              "https://github.com/anshukw",
+              "https://www.linkedin.com/in/anshhkw",
+              "https://www.instagram.com/anshhu04"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anshu-portfolio042.vercel.app/#website",
+            "url": "https://anshu-portfolio042.vercel.app/",
+            "name": "Anshu Kushwaha",
+            "alternateName": ["Anshu Kushwaha Portfolio", "Anshu Kushwaha – Full Stack Developer"],
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://anshu-portfolio042.vercel.app/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://anshu-portfolio042.vercel.app/#profile",
+            "url": "https://anshu-portfolio042.vercel.app/",
+            "name": "Anshu Kushwaha – Full Stack Developer in Navi Mumbai",
+            "dateModified": "2026-12-23",
+            "inLanguage": "en-IN",
+            "isPartOf": { "@id": "https://anshu-portfolio042.vercel.app/#website" },
+            "mainEntity": { "@id": "https://anshu-portfolio042.vercel.app/#person" },
+            "primaryImageOfPage": "https://anshu-portfolio042.vercel.app/og-image.jpg"
+          },
+          {
+            "@type": "ItemList",
+            "name": "Projects by Anshu Kushwaha",
+            "itemListElement": [
+              {
+                "@type": "ListItem", "position": 1,
+                "item": {
+                  "@type": "SoftwareSourceCode", "name": "Real-Time E-Commerce Price Monitor",
+                  "description": "Tracks product prices and availability in real time, with price-history charts and email alerts on price drops.",
+                  "codeRepository": "https://github.com/anshukw/real-time-price-monitor",
+                  "url": "https://shopalert.vercel.app/",
+                  "programmingLanguage": "TypeScript",
+                  "author": { "@id": "https://anshu-portfolio042.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem", "position": 2,
+                "item": {
+                  "@type": "SoftwareSourceCode", "name": "Multi-User Chat Room",
+                  "description": "Real-time messaging over WebSockets with private rooms started by email invitation.",
+                  "codeRepository": "https://github.com/anshukw/multi-user-chat-room",
+                  "url": "https://chattingroomapp.vercel.app/",
+                  "programmingLanguage": "Python",
+                  "author": { "@id": "https://anshu-portfolio042.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem", "position": 3,
+                "item": {
+                  "@type": "SoftwareSourceCode", "name": "Scorify",
+                  "description": "Converts SGPA, CGPA and percentage with Mumbai University formulas and produces PDF reports.",
+                  "codeRepository": "https://github.com/anshukw/academic-score-calculator",
+                  "url": "https://scorifyy.vercel.app/",
+                  "programmingLanguage": "Python",
+                  "author": { "@id": "https://anshu-portfolio042.vercel.app/#person" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Plain-HTML summary for crawlers and browsers without JavaScript -->
+    <noscript>
+      <main style="max-width:720px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#D4D5D8;line-height:1.6">
+        <h1>Anshu Kushwaha – Full Stack Developer</h1>
+        <p>Backend-focused full stack developer in Navi Mumbai, India, building secure REST APIs with FastAPI and PostgreSQL, admin dashboards in Next.js, and Docker and GitHub Actions delivery pipelines.</p>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="https://shopalert.vercel.app/">Real-Time E-Commerce Price Monitor</a> (Next.js, Supabase)</li>
+          <li><a href="https://chattingroomapp.vercel.app/">Multi-User Chat Room</a> (Flask, Socket.IO, Firestore)</li>
+          <li><a href="https://scorifyy.vercel.app/">Scorify</a> (Flask, ReportLab)</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>
+          <a href="mailto:anshu04232@gmail.com">anshu04232@gmail.com</a> ·
+          <a href="https://github.com/anshukw">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/anshhkw">LinkedIn</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
