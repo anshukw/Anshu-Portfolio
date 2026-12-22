@@ -1,174 +1,233 @@
-import { useState } from 'react';
-import { useTheme } from '../ThemeContext';
-import { hexToRgb } from '../utils';
+import { useEffect, useRef } from 'react';
+import '@fontsource/playfair-display/latin-600.css';
+import { Container } from './ui';
+import { links, nav } from '../data';
 
-const quickLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+const connect = [
+  { label: 'Email', href: links.email },
+  { label: 'GitHub', href: links.github, external: true },
+  { label: 'LinkedIn', href: links.linkedin, external: true },
+  { label: 'Instagram', href: links.instagram, external: true },
+  { label: 'Resume', href: links.cv, external: true },
 ];
 
-const socialLinks = [
-  {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/anshu042',
-    color: '#0077b5',
-    icon: 'M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z',
-  },
-  {
-    name: 'GitHub',
-    href: 'https://github.com/anshu042',
-    color: '#8b5cf6',
-    icon: 'M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z',
-  },
-  {
-    name: 'Email',
-    href: 'mailto:anshu04232@gmail.com',
-    color: '#3b82f6',
-    icon: 'M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 8.118h-18.879l5.613-8.113zm9.201-1.259l4.623-3.746v9.458l-4.623-5.712z',
-  },
-  {
-    name: 'Instagram',
-    href: 'https://www.instagram.com/anshhu04',
-    color: '#e4405f',
-    icon: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c.796 0 1.441.645 1.441 1.44s-.645 1.44-1.441 1.44c-.795 0-1.44-.645-1.44-1.44s.645-1.44 1.44-1.44z',
-  },
-];
+const WORD = 'anshu';
 
-export default function Footer() {
-  const { isDark } = useTheme();
-  const [hoveredSocial, setHoveredSocial] = useState(null);
+function Column({ title, items }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <span className="text-[13px] font-medium text-ink">{title}</span>
+      <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+        {items.map((i) => (
+          <li key={i.label}>
+            <a
+              href={i.href}
+              {...(i.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="text-[14px] text-muted no-underline transition-colors hover:text-ink"
+            >
+              {i.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+/*
+ * Giant outlined wordmark. A faint outline is always drawn; a second, glowing
+ * outline sits on top and is only revealed inside a soft circle that follows
+ * the pointer (or drifts slowly across the letters when the pointer is away).
+ */
+function GlowWordmark() {
+  const svgRef = useRef(null);
+  const textRef = useRef(null);
+  const spotRef = useRef(null);
+  const glowRef = useRef(null);
+
+  // Fit the viewBox to the rendered word once the font has loaded, cropping the
+  // bottom so the letters run off the edge of the page.
+  useEffect(() => {
+    let cancelled = false;
+    const fit = () => {
+      if (cancelled || !textRef.current || !svgRef.current) return;
+      const b = textRef.current.getBBox();
+      const pad = 8;
+      svgRef.current.setAttribute(
+        'viewBox',
+        `${b.x} ${b.y - pad} ${b.width} ${b.height * 0.8 + pad}`,
+      );
+    };
+    fit();
+    document.fonts?.load('600 400px "Playfair Display"').then(fit, fit);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    const spot = spotRef.current;
+    const glow = glowRef.current;
+    if (!svg || !spot || !glow) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pos = { x: 0, y: 0 };
+    const target = { x: 0, y: 0 };
+    let hovering = false;
+    let raf = 0;
+    let start = performance.now();
+
+    const toSvg = (cx, cy) => {
+      const m = svg.getScreenCTM();
+      if (!m) return null;
+      const p = new DOMPoint(cx, cy).matrixTransform(m.inverse());
+      return { x: p.x, y: p.y };
+    };
+
+    const onMove = (e) => {
+      const p = toSvg(e.clientX, e.clientY);
+      if (!p) return;
+      target.x = p.x;
+      target.y = p.y;
+      if (!hovering) {
+        hovering = true;
+        glow.style.opacity = '1';
+      }
+      if (reduced) {
+        spot.setAttribute('cx', p.x);
+        spot.setAttribute('cy', p.y);
+      }
+    };
+    const onLeave = () => {
+      hovering = false;
+      start = performance.now();
+      if (reduced) glow.style.opacity = '0';
+    };
+
+    svg.addEventListener('pointermove', onMove);
+    svg.addEventListener('pointerleave', onLeave);
+
+    if (reduced) {
+      glow.style.opacity = '0';
+    } else {
+      glow.style.opacity = '1';
+      const tick = (now) => {
+        if (!hovering) {
+          // Idle: a slow sweep back and forth across the word.
+          const vb = svg.viewBox.baseVal;
+          const t = (now - start) / 1000;
+          target.x = vb.x + vb.width * (0.5 + 0.45 * Math.sin(t * 0.35));
+          target.y = vb.y + vb.height * (0.55 + 0.25 * Math.sin(t * 0.7));
+        }
+        pos.x += (target.x - pos.x) * 0.12;
+        pos.y += (target.y - pos.y) * 0.12;
+        spot.setAttribute('cx', pos.x);
+        spot.setAttribute('cy', pos.y);
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      svg.removeEventListener('pointermove', onMove);
+      svg.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+
+  const textProps = {
+    x: 0,
+    y: 0,
+    fontFamily: '"Playfair Display", Georgia, serif',
+    fontWeight: 600,
+    fontSize: 400,
+    letterSpacing: -4,
+    fill: 'none',
+    vectorEffect: 'non-scaling-stroke',
   };
 
   return (
-    <footer
-      className="relative overflow-hidden border-t border-blue-500/15 dark:border-blue-500/15"
-      style={{
-        background: isDark
-          ? 'linear-gradient(180deg, #020617, #0f172a)'
-          : 'linear-gradient(180deg, #e0e7ff, #ede9fe)',
-      }}
+    <svg
+      ref={svgRef}
+      viewBox="0 -300 1000 300"
+      className="block h-auto w-full select-none"
+      aria-hidden="true"
     >
-      {/* Top gradient divider - animated like navbar */}
-      <div className="h-[2px] w-full" style={{
-        backgroundImage: 'linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6)',
-        backgroundSize: '200% 100%',
-        animation: 'footerGradientSlide 3s linear infinite',
-      }} />
+      <defs>
+        <radialGradient id="footer-spot-fill">
+          <stop offset="0%" stopColor="#fff" />
+          <stop offset="45%" stopColor="#fff" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id="footer-spot-mask" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">
+          <circle ref={spotRef} cx="-9999" cy="-9999" r="220" fill="url(#footer-spot-fill)" />
+        </mask>
+        <filter id="footer-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
 
-      <div className="max-w-6xl mx-auto px-5 md:px-[10%] pt-12 pb-6">
-        {/* Top section: Brand + Links + Socials */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
-          {/* Brand */}
-          <div>
-            <div className="text-2xl font-extrabold font-heading mb-3 bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent">
-              ANSHU
-            </div>
-            <p className="text-sm leading-relaxed max-w-[280px] text-gray-600 dark:text-slate-400">
-              Software Developer passionate about building scalable, user-focused applications with clean code.
+      {/* Base outline */}
+      <text ref={textRef} {...textProps} stroke="rgba(255,255,255,0.16)" strokeWidth="1">
+        {WORD}
+      </text>
+
+      {/* Glowing outline, revealed around the pointer */}
+      <g
+        ref={glowRef}
+        mask="url(#footer-spot-mask)"
+        style={{ opacity: 0, transition: 'opacity 400ms ease' }}
+      >
+        <text {...textProps} stroke="#fff" strokeWidth="1.5" filter="url(#footer-glow)">
+          {WORD}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+export default function Footer() {
+  return (
+    <footer className="overflow-hidden border-t border-line bg-black">
+      <Container className="flex flex-col gap-14 pt-16 md:gap-20 md:pt-20 lg:pt-24">
+        <div className="flex flex-col justify-between gap-12 md:flex-row md:gap-16">
+          <div className="flex max-w-[340px] flex-col gap-4">
+            <span className="font-display text-[22px] leading-none text-ink">Anshu Kushwaha</span>
+            <p className="text-[14px] leading-relaxed text-muted">
+              Full stack developer in Navi Mumbai who starts from the backend: secure APIs and data models first, then
+              the dashboards built on them and the pipelines that ship both to production.
             </p>
           </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-bold font-heading mb-4 text-sm tracking-widest uppercase text-gray-700 dark:text-slate-200">
-              Quick Links
-            </h4>
-            <ul className="list-none flex flex-col gap-2">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="no-underline text-sm font-medium transition-all duration-300 flex items-center gap-2 group text-gray-600 dark:text-slate-400 hover:text-primary hover:translate-x-1.5"
-                  >
-                    <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">→</span>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Connect */}
-          <div>
-            <h4 className="font-bold font-heading mb-4 text-sm tracking-widest uppercase text-gray-700 dark:text-slate-200">
-              Connect
-            </h4>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => {
-                const rgb = hexToRgb(social.color);
-                const isHovered = hoveredSocial === social.name;
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300"
-                    style={{
-                      background: isHovered
-                        ? `rgba(${rgb}, 0.15)`
-                        : isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
-                      border: `1px solid ${isHovered ? social.color : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}`,
-                      transform: isHovered ? 'translateY(-3px)' : 'none',
-                      boxShadow: isHovered ? `0 4px 15px rgba(${rgb}, 0.3)` : 'none',
-                    }}
-                    onMouseEnter={() => setHoveredSocial(social.name)}
-                    onMouseLeave={() => setHoveredSocial(null)}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-4 h-4 transition-colors duration-300"
-                      style={{ fill: isHovered ? social.color : isDark ? '#94a3b8' : '#6b7280' }}
-                    >
-                      <path d={social.icon} />
-                    </svg>
-                  </a>
-                );
-              })}
-            </div>
-            <p className="text-xs mt-4 text-slate-600 dark:text-slate-600">
-              anshu04232@gmail.com
-            </p>
+          <div className="grid grid-cols-2 gap-12 sm:gap-20 lg:gap-28">
+            <Column title="Navigate" items={nav.map((n) => ({ label: n.label, href: `#${n.id}` }))} />
+            <Column title="Connect" items={connect} />
           </div>
         </div>
-
-        {/* Divider */}
-        <div
-          className="h-px w-full mb-6"
-          style={{
-            backgroundImage: isDark
-              ? 'linear-gradient(90deg, transparent, rgba(59,130,246,0.2), transparent)'
-              : 'linear-gradient(90deg, transparent, rgba(139,92,246,0.15), transparent)',
-          }}
-        />
-
-        {/* Bottom: Copyright + Back to top */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-slate-600 dark:text-slate-600">
-            © 2026 Anshu Kushwaha.
-          </p>
-
-          {/* Back to top */}
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-transparent border-none transition-all duration-300 group text-gray-600 dark:text-slate-400 hover:text-primary"
+        <div className="flex flex-col justify-between gap-4 text-[13px] text-quiet sm:flex-row sm:items-center">
+          <span>© 2026 Anshu Kushwaha. Designed &amp; developed by Anshu Kushwaha.</span>
+          <a
+            href="#top"
+            className="group inline-flex h-9 items-center gap-2 self-start rounded-full border border-white/10 bg-surface py-1 pl-3.5 pr-1 text-[13px] font-medium text-body no-underline shadow-raised transition-colors hover:border-white/20 hover:text-ink sm:self-auto"
           >
             Back to top
-            <span className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1 bg-blue-500/10 dark:bg-blue-500/10 border border-blue-500/20 dark:border-blue-500/30">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-primary">
-                <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+            <span className="grid size-7 place-items-center rounded-full bg-ink text-on-ink transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" />
               </svg>
             </span>
-          </button>
+          </a>
         </div>
-      </div>
+      </Container>
 
+      <div className="mt-12 md:mt-16 lg:mt-20">
+        <GlowWordmark />
+      </div>
     </footer>
   );
 }
