@@ -1,59 +1,53 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  // hover: styles apply only on devices that can hover, so taps on touch screens do not stick.
+  future: { hoverOnlyWhenSupported: true },
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      // Dark-only palette.
       colors: {
-        primary: '#3b82f6',
-        accent: '#8b5cf6',
-        'dark-bg': '#0f172a',
-        'card-bg': 'rgba(30, 41, 59, 0.7)',
-        'text-main': '#f8fafc',
-        'text-dim': '#94a3b8',
-        'border-custom': 'rgba(255, 255, 255, 0.1)',
+        page: '#0F0F0F', // page background
+        'page-2': '#141414', // alternating section band
+        surface: '#1C1C1C', // cards
+        'surface-2': '#202020', // raised areas inside cards
+        plate: '#181818', // frames around cards
+        well: '#0A0A0A', // deepest inset
+        chip: '#272727', // tags, labels
+        ink: '#F2F2F2', // headings, primary buttons
+        'on-ink': '#111111', // text on ink
+        body: '#D4D5D8', // running text
+        muted: '#9C9C9C', // secondary text
+        quiet: '#7D7D7D', // captions
+        line: '#282828', // borders
+        'line-2': '#383838', // stronger borders
+        accent: '#E8602A',
+        'accent-ink': '#F08A5F',
+        field: '#242424', // FAQ rows, inputs
+        raised: '#303030', // toggle buttons on field rows
+        ok: '#3DD68C',
+        'ok-bg': '#3DD68C1F',
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'sans-serif'],
-        heading: ['Poppins', 'sans-serif'],
-        display: ['Space Grotesk', 'sans-serif'],
+        // One variable font for both UI text and display headings.
+        sans: ['"Cal Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        display: ['"Cal Sans"', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: {
+        page: '1200px',
+      },
+      boxShadow: {
+        lift: '0 0 0 1px rgba(255,255,255,0.08), 0 1px 2px rgba(0,0,0,0.3)',
+        raised: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.07), 0 1px 2px rgba(0,0,0,0.3)',
+        float: '0 0 0 1px rgba(255,255,255,0.06), 0 2px 6px -2px rgba(0,0,0,0.4), 0 16px 32px -12px rgba(0,0,0,0.6)',
+        well: 'inset 0 1px 3px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05), 0 1px 0 rgba(255,255,255,0.04)',
+        btn: '0 1px 2px rgba(0,0,0,0.3)',
       },
       transitionTimingFunction: {
-        'custom': 'cubic-bezier(0.4, 0, 0.2, 1)',
-      },
-      keyframes: {
-        'fade-in-up': {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        'fade-in-down': {
-          '0%': { opacity: '0', transform: 'translateY(-20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        'fade-in-left': {
-          '0%': { opacity: '0', transform: 'translateX(-40px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        'fade-in-right': {
-          '0%': { opacity: '0', transform: 'translateX(40px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        'scale-in': {
-          '0%': { opacity: '0', transform: 'scale(0.8)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-      },
-      animation: {
-        'fade-in-up': 'fade-in-up 0.6s ease-out both',
-        'fade-in-down': 'fade-in-down 0.6s ease-out both',
-        'fade-in-left': 'fade-in-left 1s ease-out both',
-        'fade-in-right': 'fade-in-right 1s ease-out both',
-        'scale-in': 'scale-in 0.6s ease-out both',
+        hp: 'cubic-bezier(.19,1,.22,1)',
+        'out-quint': 'cubic-bezier(.22,1,.36,1)',
       },
     },
   },
   plugins: [],
-}
+};
