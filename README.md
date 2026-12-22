@@ -1,70 +1,141 @@
 <div align="center">
-  <h1>Hi, I'm Anshu Kushwaha</h1>
-  <h3>Software Developer | Web Developer | Tech Enthusiast</h3>
-  
-  <p align="center">
-    A passionate developer building scalable, efficient applications with an emphasis on clean code, performance, and user experience.
+  <h1>Anshu Kushwaha</h1>
+  <h3>Full Stack Developer · Navi Mumbai, India</h3>
+
+  <p>
+    Backend-focused full stack developer building secure REST APIs, admin dashboards and CI/CD delivery pipelines.
   </p>
-  <p align="center">
-    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+
+  <p>
+    <a href="https://anshu-portfolio042.vercel.app/"><strong>Live site →</strong></a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+    <img src="https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS_3-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS 3" />
+    <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
   </p>
 </div>
 
 ---
 
-## 🌟 About This Portfolio
+## About this portfolio
 
-This repository contains the source code for my personal portfolio website. It is designed with a modern **"Dark Glass" UI**, interactive animations, and a fully responsive layout to showcase my technical skills, core expertise, and recent projects.
+The source code for my personal portfolio, designed and developed by me. It is a single-page site with a dark interface, built to present my work, stack and experience to recruiters and clients.
 
-### ✨ Key Features
-- **Modern Tech Stack:** Built with **React 19** and lightning-fast **Vite**.
-- **Dynamic Theming:** Seamless Dark/Light mode integration with custom `ThemeContext`.
-- **Interactive UI:** Smooth hover states, scroll-triggered reveal animations, and a dynamic typing hero section.
-- **Responsive Design:** Fluid layouts built with **Tailwind CSS** that look great on any device.
+### Features
+
+- **Dark, minimal design** with one variable font across UI text and headings.
+- **Scroll-triggered reveal animations**, with an active-section highlight in the navigation.
+- **Glowing wordmark footer**: an outlined name that lights up around the cursor and drifts on its own when idle.
+- **Projects, services, stack, experience and FAQ sections**, all driven by one data file (`src/data.js`).
+- **Working contact form** that sends messages through Web3Forms.
+- **SEO ready**: meta and social tags, structured data (Person, WebSite, ProfilePage), sitemap, robots.txt, a social preview image and an `llms.txt` summary for AI assistants.
+- **Accessible**: skip link, visible focus states and support for reduced motion.
+- **Fully responsive** from small phones to large desktops.
 
 ---
 
-## 🛠 Tech Stack & Skills
+## Tech stack
 
-Here are the technologies I work with, categorized by domain:
+### This site
 
-| **Category** | **Technologies** |
+| Area | Technologies |
 | :--- | :--- |
-| **Languages** | Java, Python, JavaScript, PHP |
-| **Frontend** | HTML5, CSS3, React.js, Tailwind CSS |
-| **Backend & DB** | MySQL, PostgreSQL, MongoDB, Flask, Firebase |
-| **Tools & Cloud**| Git, GitHub, AWS, Figma |
+| Framework | React 19 |
+| Build tool | Vite 8 |
+| Styling | Tailwind CSS 3, PostCSS, Autoprefixer |
+| Fonts | Self-hosted variable font, Playfair Display (Fontsource) |
+| Forms | Web3Forms |
+| Code quality | ESLint 9 |
+| Hosting | Vercel |
+
+### What I work with
+
+| Layer | Main | Also |
+| :--- | :--- | :--- |
+| Interface | Next.js | React, Astro, Tailwind CSS, Bootstrap |
+| API | FastAPI | Flask, Node.js, WordPress |
+| Data | PostgreSQL | MySQL, SQLite, Supabase, Firebase |
+| Delivery | Docker | GitHub Actions, Cloudflare, AWS, Vercel, Linux, Git |
+| Languages | TypeScript, Python | JavaScript, Java, PHP, HTML, CSS |
 
 ---
 
-## 🚀 Featured Projects
+## Featured projects
 
-Here are a few highlights from the portfolio:
+### 1. Real-Time E-Commerce Price Monitor
+Tracks product prices and stock in real time, with price-history charts and email alerts the moment a price drops.
+- **Tech:** Next.js 14, Supabase, cron jobs, Firecrawl API, Tailwind CSS, Vercel
+- [Live demo](https://shopalert.vercel.app/) · [Source code](https://github.com/anshukw/real-time-price-monitor)
 
-### 1️⃣ Real-Time E-Commerce Products Price Monitor
-A full-stack automated scraping solution designed to track e-commerce product prices and availability in real-time.
-- **Tech:** Next.js 14, Supabase, Cron Jobs, Firecrawl API, Tailwind CSS, Vercel
-- 🔗 [Live Demo](https://shopalert.vercel.app/) | 💻 [Source Code](https://github.com/anshu042/real-time-price-monitor.git)
+### 2. Multi-User Chat Room
+Secure real-time messaging over WebSockets, with private chats started by email invitation and PBKDF2-hashed passwords.
+- **Tech:** Python, Flask, Socket.IO, Firestore, Gunicorn, Vercel
+- [Live demo](https://chattingroomapp.vercel.app/) · [Source code](https://github.com/anshukw/multi-user-chat-room)
 
-### 2️⃣ Multi-User Chat Room Application
-A secure, real-time messaging platform with robust user authentication, persistent cloud storage, and private rooms.
-- **Tech:** Python, Flask, Socket.IO, Firebase, HTML/CSS, JavaScript
-- 🔗 [Live Demo](https://chattingroomapp.vercel.app/) | 💻 [Source Code](https://github.com/anshu042/multi-user-chat-room.git)
-
-### 3️⃣ Scorify - Academic Score Converter
-A comprehensive utility that streamlines score conversions between CGPA, SGPA, and Percentage with instant PDF report generation.
-- **Tech:** Python, Flask, ReportLab, HTML/CSS, JavaScript, Vercel
-- 🔗 [Live Demo](https://scorifyy.vercel.app/) | 💻 [Source Code](https://github.com/anshu042/academic-score-calculator.git)
+### 3. Scorify
+Converts SGPA, CGPA and percentage with the Mumbai University formulas and produces an instant PDF report.
+- **Tech:** Python, Flask, ReportLab, Vercel
+- [Live demo](https://scorifyy.vercel.app/) · [Source code](https://github.com/anshukw/academic-score-calculator)
 
 ---
 
-## ⚙️ Local Development
+## Run it locally
 
-Want to run this portfolio locally? Follow these steps:
+Requires **Node.js 20.19+ or 22.12+**.
 
-**1. Clone the repository**
 ```bash
-git clone [https://github.com/anshu042/anshu-portfolio.git](https://github.com/anshu042/anshu-portfolio.git)
-cd anshu-portfolio
+git clone https://github.com/anshukw/Anshu-Portfolio.git
+cd Anshu-Portfolio
+npm install
+```
+
+To make the contact form send messages, copy `.env.example` to `.env` and add a free access key from [Web3Forms](https://web3forms.com/):
+
+```bash
+VITE_WEB3FORMS_KEY=your-access-key
+```
+
+Then start the dev server:
+
+```bash
+npm run dev
+```
+
+### Scripts
+
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Build the production site into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Check the code with ESLint |
+
+### Project structure
+
+```
+public/            static files: icons, og-image, robots.txt, sitemap.xml, llms.txt
+src/
+  components/      one file per section (Hero, Projects, Stack, Footer, ...)
+  assets/          images and fonts
+  data.js          all site content: links, projects, experience, FAQ
+  hooks.js         scroll reveal, active section, scroll state
+  index.css        fonts, base styles and animations
+index.html         meta tags and structured data
+```
+
+To change any text on the site, edit `src/data.js`; the layout code does not need to change.
+
+---
+
+## Contact
+
+- **Email:** [anshu04232@gmail.com](mailto:anshu04232@gmail.com)
+- **LinkedIn:** [linkedin.com/in/anshhkw](https://www.linkedin.com/in/anshhkw)
+- **GitHub:** [github.com/anshukw](https://github.com/anshukw)
+
+---
+
+<p align="center">Designed and developed by Anshu Kushwaha · © 2026</p>
