@@ -93,10 +93,12 @@ export const services = [
   },
 ];
 
-// One default per layer, in the order a request travels. `usedIn` names only work on this site built with the `main` tool.
+// One default per layer, in the order a request travels. `trace` is what happens there to the example request.
+// `usedIn` names only work on this site built with the `main` tool.
 export const stack = [
   {
     layer: 'Interface',
+    trace: 'Editor saves a new price',
     role: 'What people see and click',
     main: 'Next.js',
     why: 'React with routing and server rendering built in, for dashboards and public pages alike.',
@@ -105,6 +107,7 @@ export const stack = [
   },
   {
     layer: 'API',
+    trace: 'Session and role checked',
     role: 'Auth, validation and business logic',
     main: 'FastAPI',
     why: 'Typed request validation, with OpenAPI docs generated straight from the code.',
@@ -113,6 +116,7 @@ export const stack = [
   },
   {
     layer: 'Data',
+    trace: 'Price and audit log committed',
     role: 'Schemas, queries and migrations',
     main: 'PostgreSQL',
     why: 'Constraints and transactions that keep data consistent as the product grows.',
@@ -121,6 +125,7 @@ export const stack = [
   },
   {
     layer: 'Delivery',
+    trace: 'Served by the image CI shipped',
     role: 'Build, test, ship and host',
     main: 'Docker',
     why: 'One image that runs the same on my machine, in CI and in production.',

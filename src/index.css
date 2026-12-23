@@ -200,12 +200,13 @@
 }
 
 /* ---------- Scroll story ----------
-   Everything here is driven by the scroll position in plain CSS, so native scrolling is untouched
-   and there is no script to run. The styles outside this block are the finished state, which is
-   what visitors get with reduced motion or in a browser without scroll-driven animation.
+   The page follows one request: orange is work in progress, green is done. Everything here is
+   driven by the scroll position in plain CSS, so native scrolling is untouched and there is no
+   script to run. The styles outside this block are the finished state, which is what visitors get
+   with reduced motion or in a browser without scroll-driven animation.
    --read is the reading line: how far up from the bottom of the screen things happen. */
 
-.rail-fill, .read-progress { display: none; }
+.rail-fill, .layer-packet, .read-progress { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%) and (timeline-scope: --a)) {
@@ -216,6 +217,7 @@
 
     @keyframes grow-x { from { transform: scaleX(0); } }
     @keyframes grow-y { from { transform: scaleY(0); } }
+    @keyframes fade-in { from { opacity: 0; } }
 
     /* How far through the page you are. */
     .read-progress { display: block; animation: grow-x linear both; animation-timeline: scroll(root); }
@@ -245,6 +247,84 @@
       animation-range: entry-crossing var(--read) entry-crossing calc(100% + var(--read));
     }
     .fill-in { animation: grow-x linear both; animation-timeline: view(); animation-range: entry-crossing 12vh entry-crossing var(--read); }
+
+    /* Stack: the list drives the trace beside it. */
+    .stack-scene { timeline-scope: --layers, --layer-0, --layer-1, --layer-2, --layer-3; }
+    .layers { view-timeline: --layers block; }
+    .layer:nth-child(2) { view-timeline: --layer-0 block; }
+    .layer:nth-child(3) { view-timeline: --layer-1 block; }
+    .layer:nth-child(4) { view-timeline: --layer-2 block; }
+    .layer:nth-child(5) { view-timeline: --layer-3 block; }
+
+    .layer-packet {
+      display: block;
+      position: absolute;
+      inset: 0;
+      animation: packet-down linear both;
+      animation-timeline: --layers;
+      animation-range: entry-crossing var(--read) entry-crossing calc(100% + var(--read));
+    }
+    @keyframes packet-down { from { transform: none; } to { transform: translateY(100%); } }
+    .layer-node {
+      animation: node-on linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing calc(var(--read) - 24px) entry-crossing calc(var(--read) + 24px);
+    }
+    @keyframes node-on { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Small screens: the trace plays on its own as it scrolls past. */
+    .trace { view-timeline: --trace block; }
+    .trace-node, .trace-ship, .trace-check, .trace-span, .trace-text {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --trace;
+      animation-range: entry-crossing calc(26vh + var(--l) * 9vh) entry-crossing calc(38vh + var(--l) * 9vh);
+    }
+    .trace-node { animation-name: trace-node; }
+    .trace-ship { animation-name: fade-in; }
+    .trace-check { animation-name: trace-check; }
+    .trace-span { animation-name: trace-span; }
+    .trace-text { animation-name: trace-text; }
+    .trace-packet, .trace-reply, .trace-ok, .trace-wait {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --trace;
+      animation-range: entry-crossing 26vh entry-crossing 72vh;
+    }
+    .trace-packet { animation-name: trace-packet; }
+    .trace-reply { animation-name: trace-reply; }
+    .trace-ok { animation-name: trace-ok; }
+    .trace-wait { animation-name: trace-wait; }
+
+    @keyframes trace-node { 0% { opacity: 0; } 18%, 82% { opacity: 1; } 100% { opacity: 0.3; } }
+    @keyframes trace-check { 0%, 55% { opacity: 0; transform: scale(0.4); } 75%, 100% { opacity: 1; transform: none; } }
+    @keyframes trace-span { 0%, 8% { transform: scaleX(0); } 60%, 100% { transform: none; } }
+    @keyframes trace-text { 0% { color: theme('colors.quiet'); } 20%, 100% { color: theme('colors.ink'); } }
+    /* Out to the database, wait there, then back with the answer. */
+    @keyframes trace-packet {
+      0%, 14% { transform: none; }
+      26%, 36% { transform: translateX(50%); }
+      50%, 68% { transform: translateX(100%); }
+      84%, 100% { transform: none; }
+    }
+    @keyframes trace-reply { 0%, 64% { opacity: 0; } 70%, 100% { opacity: 1; } }
+    @keyframes trace-ok { 0%, 82% { opacity: 0; } 86%, 100% { opacity: 1; } }
+    @keyframes trace-wait { 0%, 80% { opacity: 1; } 84%, 100% { opacity: 0; } }
+
+    @media (min-width: 1024px) {
+      /* Beside the list: each part follows the layer at the reading line. */
+      .trace-node, .trace-ship, .trace-check, .trace-span, .trace-text {
+        animation-range: entry-crossing var(--read) entry-crossing calc(100% + var(--read));
+      }
+      .trace-node, .trace-ship { animation-timeline: var(--tl); }
+      .trace-check, .trace-span, .trace-text { animation-timeline: var(--tl); }
+      .trace-packet, .trace-reply, .trace-ok, .trace-wait {
+        animation-timeline: --layers;
+        animation-range: entry-crossing var(--read) entry-crossing calc(100% + var(--read));
+      }
+    }
 
     /* Projects: a deck. Each card pins under the navbar, the next slides over it, and the ones
        below step back. On short screens a card pins once its bottom edge (--h) is in view, so its
