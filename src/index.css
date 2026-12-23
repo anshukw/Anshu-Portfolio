@@ -231,6 +231,26 @@
     }
     @keyframes word-on { from { color: theme('colors.quiet'); } to { color: theme('colors.ink'); } }
 
+    /* Hero: each line lifts away as it reaches the navbar. The second animation has no starting
+       frame, so it continues from wherever the entrance animation left the element.
+       Exit ranges start 96px from the top: view() respects the page's scroll-padding-top. */
+    .hero-copy > .appear {
+      animation: appear-up 0.9s cubic-bezier(.19, 1, .22, 1) both, line-leave linear forwards;
+      animation-delay: calc(var(--i, 0) * 80ms + 60ms), 0s;
+      animation-timeline: auto, view();
+      animation-range: normal, exit-crossing 12px exit-crossing calc(100% + 40px);
+    }
+    @keyframes line-leave { to { opacity: 0; transform: translateY(-28px) scale(0.96); } }
+
+    /* Hero: the product window opens towards you like a laptop screen. */
+    .hero-window {
+      transform-origin: 50% 100%;
+      animation: window-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    @keyframes window-open { from { transform: perspective(1300px) rotateX(24deg) scale(0.9); } to { transform: perspective(1300px) rotateX(0deg) scale(1); } }
+
     /* Services: the score climbs from 56 to 80 (0.7 = 56 / 80). */
     .score-raise { animation: score-raise linear both; animation-timeline: view(); animation-range: entry-crossing 14vh entry-crossing var(--read); }
     @keyframes score-raise { from { transform: scaleX(0.7); } }

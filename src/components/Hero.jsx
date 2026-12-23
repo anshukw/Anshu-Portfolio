@@ -105,7 +105,7 @@ export default function Hero() {
     <section id="top" className="pt-20 md:pt-28 lg:pt-[120px]">
       <Container>
         <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
-          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <div className="hero-copy flex flex-col items-center text-center lg:items-start lg:text-left">
             <span
               style={{ '--i': 0 }}
               className="appear inline-flex h-7 items-center gap-2 rounded-full border border-white/[0.08] bg-surface p-[3px] pr-3 text-[12.5px] font-medium leading-none shadow-raised"
@@ -160,7 +160,9 @@ export default function Hero() {
         </div>
 
         <div style={{ '--i': 5 }} className="appear mx-auto mt-14 max-w-[1040px] md:mt-20">
-          <ApiWindow />
+          <div className="hero-window">
+            <ApiWindow />
+          </div>
         </div>
 
         {/* Proof points */}
