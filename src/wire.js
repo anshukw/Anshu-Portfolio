@@ -10,6 +10,17 @@ export const PITCH = 8; // distance between messages sent back to back
 const START = 100; // where the first message leaves
 const GAP = 10; // pause between an arrival and the answer
 
+/* ---------- The real connection ---------- */
+
+/** How this page got here, in ms, from the browser's own records. A reused connection or a cached page has nothing to report. */
+function connection() {
+  const t = performance.getEntriesByType('navigation')[0];
+  if (!t) return {};
+  const quic = t.nextHopProtocol === 'h3'; // runs over UDP and does its TLS handshake while connecting
+  const tls = !quic && t.secureConnectionStart;
+  return { quic, tls: Boolean(tls), trip: (tls || t.connectEnd) - t.connectStart, handshake: tls && t.connectEnd - tls, answer: t.responseStart - t.requestStart };
+}
+
 /* ---------- Geometry ---------- */
 
 const drawn = { width: 0, height: 0 };
@@ -33,7 +44,8 @@ const pageTop = (el, page) => (el && el !== page.offsetParent ? el.offsetTop + p
 
 /**
  * x of each lifeline and the slope of the messages between them. The database appears where the margin has
- * room for it, and `wide` margins fit a label beside the cards too.
+ * room for it, and `wide` margins fit a label beside the cards too. Down is time, so a slower connection
+ * makes every message steeper: the slope follows this visit's own round trip.
  */
 export function lifelines({ width, drawn }) {
   const column = Math.min(1200, width - (width < 640 ? 16 : 48)) - 28; // Container in ui.jsx
@@ -43,7 +55,9 @@ export function lifelines({ width, drawn }) {
   const browser = Math.round(roomy ? Math.max(28, margin - (wide ? 132 : 106)) : margin / 2 - 2) + 0.5;
   const api = roomy ? Math.round(width - margin + (wide ? 44 : 34)) + 0.5 : width - browser;
   const run = api - browser;
-  return { browser, api, db: roomy ? width - browser : null, wide, run, slope: clamp(run * 0.072, 37, drawn * 0.106) / run };
+  const trip = connection().trip;
+  const pace = trip ? 0.7 + 0.3 * clamp(trip / 200) : 0.85;
+  return { browser, api, db: roomy ? width - browser : null, wide, run, slope: (clamp(run * 0.085, 44, drawn * 0.125) * pace) / run };
 }
 
 /* ---------- What is said ---------- */
@@ -57,13 +71,17 @@ const sections = [
   { id: 'contact', rows: 1 },
 ];
 
-/** The start of the connection that delivered this page. The page is a file, so no database is asked. */
-const opening = (send, reply) => [
-  send('SYN', { wait: 0 }),
-  reply('SYN-ACK'),
-  send('ACK, GET /', { count: 2 }),
-  reply('200 OK', { wait: 26 }),
-];
+/** The start of the connection that delivered this page, with its real timings. The page is a file, so no database is asked. */
+function opening(send, reply) {
+  const { quic, tls, trip, handshake, answer } = connection();
+  const took = (ms) => (ms >= 1 ? ` · ${Math.round(ms)} ms` : '');
+  const page = reply(`200 OK${took(answer)}`, { wait: 26 });
+  const request = send('Finished, GET /', { count: 2 });
+  if (quic) return [send('ClientHello', { wait: 0 }), reply(`ServerHello${took(trip)}`), request, page];
+  const tcp = [send('SYN', { wait: 0 }), reply(`SYN-ACK${took(trip)}`)];
+  if (!tls) return [...tcp, send('ACK, GET /', { count: 2 }), page];
+  return [...tcp, send('ACK, ClientHello', { count: 2 }), reply(`ServerHello${took(handshake)}`), request, page];
+}
 
 /**
  * Every exchange on the page, in order. An exchange starts at `y` and is a list of flights, each sent

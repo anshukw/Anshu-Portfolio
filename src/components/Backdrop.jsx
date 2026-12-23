@@ -120,11 +120,15 @@ export default function Backdrop() {
         return [box.left / view.scale - view.left, box.top / view.scale + view.top, box.width / view.scale, box.height / view.scale];
       });
       ctx.font = '500 11px "Cal Sans", sans-serif';
-      for (const [f, sent, label] of labels) {
+      for (const [f, sent, full] of labels) {
         const side = f.to > f.from ? 1 : -1;
-        const long = ctx.measureText(label).width + 16;
-        const left = side > 0 ? f.from : f.from - long;
-        if (taken.some(([x, y, w, h]) => left < x + w + 4 && left + long > x - 4 && sent - 18 < y + h && sent + 8 > y)) continue;
+        const fits = (label) => {
+          const long = ctx.measureText(label).width + 16;
+          const left = side > 0 ? f.from : f.from - long;
+          return !taken.some(([x, y, w, h]) => left < x + w + 4 && left + long > x - 4 && sent - 18 < y + h && sent + 8 > y);
+        };
+        const label = [full, full.split(' · ')[0]].find(fits); // without the time where there is no room for it
+        if (!label) continue;
         ctx.save();
         ctx.translate(f.from, sent);
         ctx.rotate(Math.atan(lines.slope) * side);
