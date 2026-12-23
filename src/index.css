@@ -204,8 +204,15 @@
    and there is no script to run. The styles outside this block are the finished state, which is
    what visitors get with reduced motion or in a browser without scroll-driven animation. */
 
+.read-progress { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%) and (timeline-scope: --a)) {
+    @keyframes grow-x { from { transform: scaleX(0); } }
+
+    /* How far through the page you are. */
+    .read-progress { display: block; animation: grow-x linear both; animation-timeline: scroll(root); }
+
     /* Leads brighten word by word. Both ends keep a readable contrast. */
     .scrub { view-timeline: --scrub block; }
     .scrub > span {

@@ -15,7 +15,7 @@ export default function Navbar() {
     <header className="sticky top-2 z-50 mx-auto mt-2 w-[calc(100%-16px)] sm:w-[calc(100%-48px)] max-w-page">
       <nav
         aria-label="Main"
-        className={`flex h-16 items-center justify-between gap-4 rounded-2xl bg-[rgba(23,23,23,0.72)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] px-3.5 backdrop-blur-[12px] transition-shadow duration-300 ${
+        className={`relative flex h-16 items-center justify-between gap-4 rounded-2xl bg-[rgba(23,23,23,0.72)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] px-3.5 backdrop-blur-[12px] transition-shadow duration-300 ${
           scrolled || open ? "ring-1 ring-black/40" : ""
         }`}
       >
@@ -60,6 +60,7 @@ export default function Navbar() {
             </svg>
           </button>
         </div>
+        <span aria-hidden="true" className="read-progress pointer-events-none absolute inset-x-4 bottom-0 h-px origin-left bg-accent" />
       </nav>
 
       <div
