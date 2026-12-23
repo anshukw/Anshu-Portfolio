@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import '@fontsource/playfair-display/latin-600.css';
+import DotField from './DotField';
 import { Container, GithubIcon, InstagramIcon, LinkedInIcon, MailIcon } from './ui';
 import { links, nav } from '../data';
 
@@ -202,50 +203,53 @@ function GlowWordmark() {
 export default function Footer() {
   return (
     <footer className="overflow-hidden border-t border-line bg-black">
-      <Container className="flex flex-col gap-14 pt-16 md:gap-20 md:pt-20 lg:pt-24">
-        <div className="flex flex-col justify-between gap-12 md:flex-row md:gap-16">
-          <div className="flex max-w-[340px] flex-col gap-4">
-            <span className="font-display text-[22px] leading-none text-ink">Anshu Kushwaha</span>
-            <p className="text-[14px] leading-relaxed text-muted">
-              Full stack developer in Navi Mumbai who starts from the backend: secure APIs and data models first, then
-              the dashboards built on them and the pipelines that ship both to production.
-            </p>
-            <ul className="m-0 mt-2 flex list-none gap-2 p-0">
-              {social.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    aria-label={s.label}
-                    title={s.label}
-                    className="grid size-10 place-items-center rounded-full border border-white/10 bg-surface text-muted no-underline shadow-raised transition-colors hover:border-white/20 hover:text-ink"
-                  >
-                    {s.icon}
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <div className="relative isolate">
+        <DotField />
+        <Container className="flex flex-col gap-14 pt-16 md:gap-20 md:pt-20 lg:pt-24">
+          <div className="flex flex-col justify-between gap-12 md:flex-row md:gap-16">
+            <div className="flex max-w-[340px] flex-col gap-4">
+              <span className="font-display text-[22px] leading-none text-ink">Anshu Kushwaha</span>
+              <p className="text-[14px] leading-relaxed text-muted">
+                Full stack developer in Navi Mumbai who starts from the backend: secure APIs and data models first, then
+                the dashboards built on them and the pipelines that ship both to production.
+              </p>
+              <ul className="m-0 mt-2 flex list-none gap-2 p-0">
+                {social.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      aria-label={s.label}
+                      title={s.label}
+                      className="grid size-10 place-items-center rounded-full border border-white/10 bg-surface text-muted no-underline shadow-raised transition-colors hover:border-white/20 hover:text-ink"
+                    >
+                      {s.icon}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grid grid-cols-2 gap-12 sm:gap-20 lg:gap-28">
+              <Column title="Navigate" items={nav.map((n) => ({ label: n.label, href: `#${n.id}` }))} />
+              <Column title="Connect" items={connect} />
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-12 sm:gap-20 lg:gap-28">
-            <Column title="Navigate" items={nav.map((n) => ({ label: n.label, href: `#${n.id}` }))} />
-            <Column title="Connect" items={connect} />
+          <div className="flex flex-col justify-between gap-4 text-[13px] text-quiet sm:flex-row sm:items-center">
+            <span>© 2026 Anshu Kushwaha. Designed &amp; developed by Anshu Kushwaha.</span>
+            <a
+              href="#top"
+              className="group inline-flex h-9 items-center gap-2 self-start rounded-full border border-white/10 bg-surface py-1 pl-3.5 pr-1 text-[13px] font-medium text-body no-underline shadow-raised transition-colors hover:border-white/20 hover:text-ink sm:self-auto"
+            >
+              Back to top
+              <span className="grid size-7 place-items-center rounded-full bg-ink text-on-ink transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 19V5M6 11l6-6 6 6" />
+                </svg>
+              </span>
+            </a>
           </div>
-        </div>
-        <div className="flex flex-col justify-between gap-4 text-[13px] text-quiet sm:flex-row sm:items-center">
-          <span>© 2026 Anshu Kushwaha. Designed &amp; developed by Anshu Kushwaha.</span>
-          <a
-            href="#top"
-            className="group inline-flex h-9 items-center gap-2 self-start rounded-full border border-white/10 bg-surface py-1 pl-3.5 pr-1 text-[13px] font-medium text-body no-underline shadow-raised transition-colors hover:border-white/20 hover:text-ink sm:self-auto"
-          >
-            Back to top
-            <span className="grid size-7 place-items-center rounded-full bg-ink text-on-ink transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 19V5M6 11l6-6 6 6" />
-              </svg>
-            </span>
-          </a>
-        </div>
-      </Container>
+        </Container>
+      </div>
 
       <div className="mt-12 md:mt-16 lg:mt-20">
         <GlowWordmark />
