@@ -4,6 +4,10 @@
 import { experience, faqs, projects, services, stack } from './data';
 
 export const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
+export const smooth = (a, b, n) => {
+  const t = clamp((n - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
 
 export const READ = 0.58; // the present is this far down the screen (--read in index.css, from the other end)
 export const PITCH = 8; // distance between messages sent back to back

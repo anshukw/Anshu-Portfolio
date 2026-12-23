@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react';
-import { PITCH, READ, clamp, clearText, conversation, lifelines, measureText, viewOf } from '../wire';
+import { PITCH, READ, clamp, clearText, conversation, lifelines, measureText, smooth, viewOf } from '../wire';
 
 const OVERSCAN = 200; // px drawn beyond the screen, so fast scrolling never shows an edge
+const JAM = 44; // the longest a message waits at the cursor, in px of time
 const TEXT = '.hero-copy > *, .tools-label, .marquee, main h2, .scrub'; // sits right on the backdrop
 const CARDS = '.hero-portrait > .portrait-card:first-child, .deck-item'; // cover it
 
 /**
  * The wire behind the page. Down the page is forward in time, so the finished diagram only has to be
  * lit up to the reading line: what is above it has happened, and what crosses it is on its way.
- * Scrolling back rewinds it.
+ * Scrolling back rewinds it. The cursor is congestion: a message passing it has to wait, and so does
+ * everything that follows from it.
  */
 export default function Backdrop() {
   const pageRef = useRef(null);
@@ -27,6 +29,7 @@ export default function Backdrop() {
     let last = 0;
     let present = null; // how far the diagram has got, in page px
     let light = 0;
+    const cursor = { x: 0, y: 0, tx: 0, ty: 0, on: 0, target: 0 };
 
     const layout = () => {
       view = viewOf(page);
@@ -44,17 +47,31 @@ export default function Backdrop() {
       ctx.setTransform(density, 0, 0, density, 0, 0);
     };
 
-    /** How much time passes while a message crosses, in px down the page. */
+    /* A message `f` sent at `sent`: how long the cursor holds it up, and where it is `t` of the way across. */
     const fall = (f) => Math.abs(f.to - f.from) * lines.slope;
+    const jamAt = (f) => (cursor.x - f.from) / (f.to - f.from);
+    const delay = (f, sent) => {
+      const at = jamAt(f);
+      if (cursor.on < 0.01 || at < 0.02 || at > 0.98) return 0;
+      return JAM * cursor.on * Math.exp(-(((sent + fall(f) * at - cursor.y) / 90) ** 2));
+    };
+    const yAt = (f, sent, late, t) => sent + fall(f) * t + (late && late * smooth(jamAt(f) - 0.05, jamAt(f) + 0.05, t));
+    const trace = (f, sent, late) => {
+      const to = (t) => ctx.lineTo(f.from + (f.to - f.from) * t, yAt(f, sent, late, t));
+      ctx.moveTo(f.from, sent);
+      if (late > 0.2) for (let t = jamAt(f) - 0.05; t < Math.min(1, jamAt(f) + 0.05); t += 0.008) if (t > 0) to(t);
+      to(1);
+    };
 
-    /** Goes through an exchange in the order things happen. `visit` gets each flight, when it is sent, how many messages it has and what came before. */
+    /** Goes through an exchange in the order things happen. `visit` gets each flight, when it is sent and what came before. */
     const follow = (exchange, visit) => {
       let y = exchange.y;
       for (const f of exchange.flights) {
         const count = f.count ?? 1;
         const sent = y + f.wait;
-        visit(f, sent, count, y);
-        y = sent + (count - 1) * PITCH + fall(f);
+        const lates = Array.from({ length: count }, (_, i) => delay(f, sent + i * PITCH));
+        visit(f, sent, lates, y);
+        y = sent + (count - 1) * PITCH + fall(f) + Math.max(...lates);
       }
     };
 
@@ -67,6 +84,9 @@ export default function Backdrop() {
       const height = parseFloat(canvas.style.height);
       const reading = view.top + view.height * READ;
       present = still ? view.top + height * 2 : clamp((present ?? view.top) + (reading - (present ?? view.top)) * ease(160), reading - view.height, reading + view.height);
+      cursor.x += (cursor.tx - cursor.x) * ease(75);
+      cursor.y += (cursor.ty - cursor.y) * ease(75);
+      cursor.on += (cursor.target - cursor.on) * ease(130);
 
       // The canvas is part of the page, so between frames it scrolls with the content instead of lagging behind it.
       const top = Math.round(clamp(view.top - OVERSCAN, 0, Math.max(0, page.offsetHeight - height)));
@@ -92,18 +112,17 @@ export default function Backdrop() {
       for (const faint of [false, true]) {
         ctx.beginPath();
         for (const exchange of near) {
-          follow(exchange, (f, sent, count, before) => {
-            for (let i = 0; i < count; i++) {
-              if (Boolean(i) !== faint) continue;
+          follow(exchange, (f, sent, lates, before) => {
+            lates.forEach((late, i) => {
+              if (Boolean(i) !== faint) return;
               const start = sent + i * PITCH;
-              ctx.moveTo(f.from, start);
-              ctx.lineTo(f.to, start + fall(f));
+              trace(f, start, late);
               const t = (present - start) / fall(f);
               if (t > 0 && t < 1) heads.push(f.from + (f.to - f.from) * t);
-            }
+            });
             if (faint) return;
             if (f.label) labels.push([f, sent, f.label]);
-            if (f.from !== lines.browser) busy.push([f.from, before, sent + (count - 1) * PITCH]);
+            if (f.from !== lines.browser) busy.push([f.from, before, sent + (lates.length - 1) * PITCH]);
           });
         }
         ctx.strokeStyle = faint ? upToNow(0.11, 0.6, 14) : upToNow(0.21, 1, 14);
@@ -163,7 +182,11 @@ export default function Backdrop() {
       light += (goal - light) * ease(330);
       lightRef.current.style.transform = `translate(${light.toFixed(1)}px, ${reading.toFixed(1)}px)`;
 
-      if (Math.abs(reading - present) > 0.3 && !still) wake();
+      const moving =
+        Math.abs(reading - present) > 0.3 ||
+        Math.abs(cursor.target - cursor.on) > 0.01 ||
+        (cursor.on > 0.01 && Math.hypot(cursor.tx - cursor.x, cursor.ty - cursor.y) > 0.3);
+      if (moving && !still) wake();
       else last = 0;
     };
     const wake = () => {
@@ -171,6 +194,22 @@ export default function Backdrop() {
     };
     const relayout = () => {
       layout();
+      wake();
+    };
+
+    const place = (e) => {
+      const { scale, left, top } = viewOf(page);
+      return [e.clientX / scale - left, e.clientY / scale + top];
+    };
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      [cursor.tx, cursor.ty] = place(e);
+      if (cursor.on < 0.02) Object.assign(cursor, { x: cursor.tx, y: cursor.ty });
+      cursor.target = 1;
+      wake();
+    };
+    const onLeave = () => {
+      cursor.target = 0;
       wake();
     };
 
@@ -182,6 +221,10 @@ export default function Backdrop() {
     document.fonts.ready.then(() => signal.aborted || relayout());
     window.addEventListener('resize', relayout, { signal });
     window.addEventListener('scroll', wake, { passive: true, signal });
+    if (!still) {
+      window.addEventListener('pointermove', onMove, { passive: true, signal });
+      document.documentElement.addEventListener('pointerleave', onLeave, { signal });
+    }
     return () => {
       end.abort();
       watch.disconnect();
