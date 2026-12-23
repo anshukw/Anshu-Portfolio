@@ -231,7 +231,7 @@ export default function Hero() {
               {[0, 1].map((copy) => (
                 <ul key={copy} aria-hidden={copy === 1 ? 'true' : undefined} className="m-0 flex list-none gap-12 p-0">
                   {tools.map((t) => (
-                    <li key={t} className="whitespace-nowrap font-display text-[22px] leading-none text-[#7E7E7E] md:text-[26px]">
+                    <li key={t} className="whitespace-nowrap font-display text-[22px] leading-none text-quiet md:text-[26px]">
                       {t}
                     </li>
                   ))}
