@@ -187,7 +187,7 @@ function Certifications() {
 
 export default function Experience() {
   return (
-    <Section id="experience" label className="bg-page-2">
+    <Section id="experience" label className="bg-white/[0.022]">
       <SectionHeading
         id="experience"
         title="Where I've shipped."

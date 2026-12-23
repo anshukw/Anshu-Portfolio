@@ -3,7 +3,7 @@ import { services } from '../data';
 
 export default function Services() {
   return (
-    <Section id="services" label className="bg-page-2">
+    <Section id="services" label className="bg-white/[0.022]">
       <SectionHeading
         id="services"
         title="From the database to the deploy."
