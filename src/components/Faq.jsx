@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { ArrowRight, Button, Container, MailIcon } from './ui';
 import { faqs, links } from '../data';
 
-// FAQPage structured data, so search engines can show these as rich results.
+// FAQPage structured data: the same questions and answers in a form search engines can parse.
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -11,7 +11,7 @@ const jsonLd = JSON.stringify({
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
-});
+}).replace(/</g, '\\u003c');
 
 const Chevron = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -93,7 +93,7 @@ export default function Faq() {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="py-[72px] md:py-24 lg:py-32">
-      <script type="application/ld+json">{jsonLd}</script>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Container>
         <div className="grid grid-cols-1 items-start gap-8 md:gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div data-reveal className="flex flex-col items-start gap-6 lg:sticky lg:top-28">

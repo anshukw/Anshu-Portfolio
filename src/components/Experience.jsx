@@ -1,8 +1,17 @@
+import { useSyncExternalStore } from 'react';
 import { ArrowUpRight, CheckIcon, Icon, IconTile, Section, SectionHeading, Tag } from './ui';
 import muLogo from '../assets/mumbai-university.webp';
 import nptelLogo from '../assets/nptel.webp';
 import { certifications, courses, education, experience, links } from '../data';
 import { tenure } from '../time';
+
+const noSubscribe = () => () => {};
+
+// Depends on today's date, so it is left out of the prerendered HTML and filled in by the browser.
+function Tenure({ start }) {
+  const text = useSyncExternalStore(noSubscribe, () => tenure(start), () => '');
+  return text && <span className="text-quiet"> · {text}</span>;
+}
 
 function Highlights({ items }) {
   return (
@@ -190,7 +199,7 @@ export default function Experience() {
                 <h3 className="font-display text-[22px] leading-[1.15] md:text-[26px]">{c.company}</h3>
                 <p className="text-[14px] text-muted">
                   {c.period}
-                  {c.start && <span className="text-quiet"> · {tenure(c.start)}</span>}
+                  {c.start && <Tenure start={c.start} />}
                 </p>
               </div>
               {c.start && (

@@ -10,6 +10,12 @@ export function useScrollReveal() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) return;
 
+    // Prerendered content is already painted: keep what is on screen from hiding and fading back in.
+    const targets = document.querySelectorAll('[data-reveal]');
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.setAttribute('data-in', '');
+    });
+
     const root = document.documentElement;
     root.classList.add('reveal-armed');
 
@@ -24,7 +30,7 @@ export function useScrollReveal() {
       },
       { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
     );
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    targets.forEach((el) => io.observe(el));
 
     return () => {
       io.disconnect();
