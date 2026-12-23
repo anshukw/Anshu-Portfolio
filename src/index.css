@@ -202,13 +202,20 @@
 /* ---------- Scroll story ----------
    Everything here is driven by the scroll position in plain CSS, so native scrolling is untouched
    and there is no script to run. The styles outside this block are the finished state, which is
-   what visitors get with reduced motion or in a browser without scroll-driven animation. */
+   what visitors get with reduced motion or in a browser without scroll-driven animation.
+   --read is the reading line: how far up from the bottom of the screen things happen. */
 
-.read-progress { display: none; }
+.rail-fill, .read-progress { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%) and (timeline-scope: --a)) {
+    :root { --read: 42vh; }
+    /* The zoom at the end of this file enlarges vh too. */
+    @media (min-width: 2200px) { :root { --read: calc(42vh / 1.25); } }
+    @media (min-width: 3000px) { :root { --read: calc(42vh / 1.6); } }
+
     @keyframes grow-x { from { transform: scaleX(0); } }
+    @keyframes grow-y { from { transform: scaleY(0); } }
 
     /* How far through the page you are. */
     .read-progress { display: block; animation: grow-x linear both; animation-timeline: scroll(root); }
@@ -221,6 +228,19 @@
       animation-range: entry-crossing calc(12vh + var(--w) * 24vh) entry-crossing calc(20vh + var(--w) * 24vh);
     }
     @keyframes word-on { from { color: theme('colors.quiet'); } to { color: theme('colors.ink'); } }
+
+    /* Rails fill at the reading line, so their tip always sits beside what you are reading. */
+    .rail-fill {
+      display: block;
+      position: absolute;
+      inset: 0;
+      transform-origin: top;
+      background: theme('colors.accent');
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing var(--read) entry-crossing calc(100% + var(--read));
+    }
+    .fill-in { animation: grow-x linear both; animation-timeline: view(); animation-range: entry-crossing 12vh entry-crossing var(--read); }
   }
 }
 

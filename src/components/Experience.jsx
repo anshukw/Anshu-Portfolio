@@ -42,7 +42,9 @@ function Role({ role, first, last }) {
           <span
             aria-hidden="true"
             className={`rail-grow absolute w-px bg-line-2 ${first ? 'top-[26px]' : 'top-0'} ${last ? 'h-2' : 'bottom-0'}`}
-          />
+          >
+            <span className="rail-fill" />
+          </span>
         )}
       </div>
 
@@ -88,7 +90,9 @@ function Promotion() {
   return (
     <li className="relative grid grid-cols-[20px_minmax(0,1fr)] gap-4 pb-10 md:gap-6">
       <div className="relative flex justify-center">
-        <span aria-hidden="true" className="rail-grow absolute inset-y-0 w-px bg-line-2" />
+        <span aria-hidden="true" className="rail-grow absolute inset-y-0 w-px bg-line-2">
+          <span className="rail-fill" />
+        </span>
         <span className="relative z-10 grid size-5 place-items-center rounded-full bg-ink text-on-ink">
           <Icon size={11} width={2.6} d="M12 19V5M6 11l6-6 6 6" />
         </span>
@@ -122,8 +126,8 @@ function CertCard({ c }) {
           <span className="text-[13px] text-muted">Consolidated score</span>
           <span className="font-display text-[26px] leading-none tabular-nums text-ink">{c.score}%</span>
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]" role="presentation">
-          <div className="h-full rounded-full bg-ink" style={{ width: `${c.score}%` }} />
+        <div className="h-1.5 overflow-clip rounded-full bg-white/[0.06]" role="presentation">
+          <div className="fill-in h-full origin-left rounded-full bg-ink" style={{ width: `${c.score}%` }} />
         </div>
         <dl className="m-0 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
           {c.parts.map((p) => (
