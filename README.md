@@ -133,7 +133,7 @@ To change any text on the site, edit `src/data.js`; the layout code does not nee
 ## Contact
 
 - **Email:** [anshu04232@gmail.com](mailto:anshu04232@gmail.com)
-- **LinkedIn:** [linkedin.com/in/anshhkw](https://www.linkedin.com/in/anshhkw)
+- **LinkedIn:** [linkedin.com/in/anshukw](https://www.linkedin.com/in/anshukw)
 - **GitHub:** [github.com/anshukw](https://github.com/anshukw)
 
 ---

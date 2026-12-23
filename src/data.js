@@ -4,9 +4,9 @@ export const links = {
   email: 'mailto:anshu04232@gmail.com',
   emailAddress: 'anshu04232@gmail.com',
   github: 'https://github.com/anshukw',
-  linkedin: 'https://www.linkedin.com/in/anshhkw',
-  linkedinCerts: 'https://www.linkedin.com/in/anshhkw/details/certifications/',
-  instagram: 'https://www.instagram.com/anshhu04',
+  linkedin: 'https://www.linkedin.com/in/anshukw',
+  linkedinCerts: 'https://www.linkedin.com/in/anshukw/details/certifications/',
+  instagram: 'https://www.instagram.com/anshhkw',
   cv: 'https://drive.google.com/file/d/1Qj65URYx2dhSJEDpI5Nb1ugCQiRtu8k8/view?usp=sharing',
 };
 

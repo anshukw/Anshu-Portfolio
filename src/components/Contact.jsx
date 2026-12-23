@@ -6,9 +6,9 @@ const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 const channels = [
   { label: 'Email', value: links.emailAddress, href: links.email, icon: <MailIcon size={17} /> },
-  { label: 'LinkedIn', value: 'in/anshhkw', href: links.linkedin, icon: <LinkedInIcon size={17} />, external: true },
+  { label: 'LinkedIn', value: 'in/anshukw', href: links.linkedin, icon: <LinkedInIcon size={17} />, external: true },
   { label: 'GitHub', value: 'anshukw', href: links.github, icon: <GithubIcon size={17} />, external: true },
-  { label: 'Instagram', value: '@anshhu04', href: links.instagram, icon: <InstagramIcon size={17} />, external: true },
+  { label: 'Instagram', value: '@anshhkw', href: links.instagram, icon: <InstagramIcon size={17} />, external: true },
 ];
 
 const field =
