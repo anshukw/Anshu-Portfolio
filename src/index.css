@@ -210,6 +210,7 @@
   width: calc((100% - 1200px) / 2 + 24px);
   max-width: 288px;
   overflow: hidden;
+  content-visibility: auto; /* no drawing or animation while the footer is off screen */
   -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent), linear-gradient(transparent, #000 20%, #000 75%, transparent);
   mask-image: linear-gradient(90deg, #000 55%, transparent), linear-gradient(transparent, #000 20%, #000 75%, transparent);
   -webkit-mask-composite: source-in;
@@ -218,6 +219,9 @@
 .dot-panel svg { display: block; max-width: none; }
 .dot-panel-left { left: 0; }
 .dot-panel-right { right: 0; transform: scaleX(-1); }
+/* Off for most of the cycle, then a quick on, a short hold and a quick off. */
+@keyframes dot-blink { 0%, 48%, 100% { opacity: 0; } 8%, 36% { opacity: 1; } }
+.dot-blink { animation: dot-blink var(--t) linear var(--d) infinite; }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #0F0F0F; }
@@ -226,7 +230,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .appear, .slot-in, .bar-grow, .live, .marquee-track, .chart-ping, .typing-dot { animation: none; }
+  .appear, .slot-in, .bar-grow, .live, .marquee-track, .chart-ping, .typing-dot, .dot-blink { animation: none; }
   .reveal-armed [data-reveal] .pop-in, .reveal-armed [data-reveal] .rail-grow { animation: none; opacity: 1; transform: none; }
   .reveal-armed [data-reveal] .chart-draw, .reveal-armed [data-reveal] .chart-fade { animation: none; stroke-dashoffset: 0; opacity: 1; }
   .reveal-armed [data-reveal] { opacity: 1; transform: none; transition: none; }
