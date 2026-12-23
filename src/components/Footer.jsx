@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import '@fontsource/playfair-display/latin-600.css';
-import { Container } from './ui';
+import { Container, GithubIcon, InstagramIcon, LinkedInIcon, MailIcon } from './ui';
 import { links, nav } from '../data';
 
 const connect = [
@@ -9,6 +9,13 @@ const connect = [
   { label: 'LinkedIn', href: links.linkedin, external: true },
   { label: 'Instagram', href: links.instagram, external: true },
   { label: 'Resume', href: links.cv, external: true },
+];
+
+const social = [
+  { label: 'GitHub', href: links.github, icon: <GithubIcon size={17} />, external: true },
+  { label: 'LinkedIn', href: links.linkedin, icon: <LinkedInIcon size={17} />, external: true },
+  { label: 'Instagram', href: links.instagram, icon: <InstagramIcon size={17} />, external: true },
+  { label: 'Email', href: links.email, icon: <MailIcon size={17} /> },
 ];
 
 const WORD = 'anshu';
@@ -203,6 +210,21 @@ export default function Footer() {
               Full stack developer in Navi Mumbai who starts from the backend: secure APIs and data models first, then
               the dashboards built on them and the pipelines that ship both to production.
             </p>
+            <ul className="m-0 mt-2 flex list-none gap-2 p-0">
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    aria-label={s.label}
+                    title={s.label}
+                    className="grid size-10 place-items-center rounded-full border border-white/10 bg-surface text-muted no-underline shadow-raised transition-colors hover:border-white/20 hover:text-ink"
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="grid grid-cols-2 gap-12 sm:gap-20 lg:gap-28">
             <Column title="Navigate" items={nav.map((n) => ({ label: n.label, href: `#${n.id}` }))} />
