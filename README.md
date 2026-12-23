@@ -7,7 +7,7 @@
   </p>
 
   <p>
-    <a href="https://anshu-portfolio042.vercel.app/"><strong>Live site →</strong></a>
+    <a href="https://anshukw.vercel.app/"><strong>Live site →</strong></a>
   </p>
 
   <p>

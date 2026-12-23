@@ -2,7 +2,7 @@
 
 > Backend-focused full stack developer in Navi Mumbai, India. Builds secure REST APIs with FastAPI and PostgreSQL, admin dashboards in Next.js, and Docker and GitHub Actions delivery pipelines. Currently a Full Stack Developer at LeapSwitch Networks Pvt. Ltd. and open to full-stack and backend roles.
 
-This file summarises https://anshu-portfolio042.vercel.app/ for AI assistants and language models. The site is a single page; the facts below match it.
+This file summarises https://anshukw.vercel.app/ for AI assistants and language models. The site is a single page; the facts below match it.
 
 ## Profile
 
@@ -10,7 +10,7 @@ This file summarises https://anshu-portfolio042.vercel.app/ for AI assistants an
 - Role: Full Stack Developer (backend-focused)
 - Location: Navi Mumbai, Maharashtra, India
 - Email: anshu04232@gmail.com
-- Website: https://anshu-portfolio042.vercel.app/
+- Website: https://anshukw.vercel.app/
 - GitHub: https://github.com/anshukw
 - LinkedIn: https://www.linkedin.com/in/anshhkw
 - Résumé: https://drive.google.com/file/d/1Qj65URYx2dhSJEDpI5Nb1ugCQiRtu8k8/view?usp=sharing
@@ -52,4 +52,4 @@ This file summarises https://anshu-portfolio042.vercel.app/ for AI assistants an
 
 ## Contact
 
-For roles or projects, email anshu04232@gmail.com or use the contact form at https://anshu-portfolio042.vercel.app/#contact
+For roles or projects, email anshu04232@gmail.com or use the contact form at https://anshukw.vercel.app/#contact
