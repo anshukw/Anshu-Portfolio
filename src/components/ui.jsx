@@ -100,6 +100,21 @@ export const Section = ({ id, label, className = '', children }) => (
   </section>
 );
 
+/** Text whose words brighten one after another as it scrolls up to reading height (see "Scroll story" in index.css). */
+export function ScrubText({ children, className = '' }) {
+  const words = children.split(' ');
+  return (
+    <p className={`scrub ${className}`}>
+      {words.map((w, i) => (
+        <span key={i} style={{ '--w': (i / words.length).toFixed(2) }}>
+          {w}
+          {i < words.length - 1 && ' '}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 export function SectionHeading({ id, title, lead, align = 'left', className = '' }) {
   const center = align === 'center';
   return (
@@ -107,7 +122,7 @@ export function SectionHeading({ id, title, lead, align = 'left', className = ''
       <h2 id={id ? `${id}-title` : undefined} className="font-display text-[34px] md:text-[44px] lg:text-[56px] leading-[1.05]">
         {title}
       </h2>
-      {lead && <p className="geom-50 text-[19px] md:text-2xl leading-[1.35] font-medium text-muted">{lead}</p>}
+      {lead && <ScrubText className="geom-50 text-[19px] md:text-2xl leading-[1.35] font-medium text-muted">{lead}</ScrubText>}
     </div>
   );
 }

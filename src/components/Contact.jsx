@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Button, Container, GithubIcon, InstagramIcon, LinkedInIcon, MailIcon } from './ui';
+import { ArrowRight, ArrowUpRight, Button, Container, GithubIcon, InstagramIcon, LinkedInIcon, MailIcon, ScrubText } from './ui';
 import { links } from '../data';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
@@ -51,9 +51,9 @@ export default function Contact() {
               <h2 id="contact-title" className="font-display text-[34px] leading-[1.05] md:text-[44px] lg:text-[56px]">
                 Let's build something reliable.
               </h2>
-              <p className="text-[17px] font-medium leading-[1.4] text-muted md:text-xl">
+              <ScrubText className="text-[17px] font-medium leading-[1.4] text-muted md:text-xl">
                 Hiring for a full-stack or backend role, or need an API built? Send a message and I'll get back to you.
-              </p>
+              </ScrubText>
             </div>
 
             <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">

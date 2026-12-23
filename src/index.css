@@ -199,6 +199,24 @@
   .faq-item button:hover .faq-toggle { background: #3A3A3A; }
 }
 
+/* ---------- Scroll story ----------
+   Everything here is driven by the scroll position in plain CSS, so native scrolling is untouched
+   and there is no script to run. The styles outside this block are the finished state, which is
+   what visitors get with reduced motion or in a browser without scroll-driven animation. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%) and (timeline-scope: --a)) {
+    /* Leads brighten word by word. Both ends keep a readable contrast. */
+    .scrub { view-timeline: --scrub block; }
+    .scrub > span {
+      animation: word-on linear both;
+      animation-timeline: --scrub;
+      animation-range: entry-crossing calc(12vh + var(--w) * 24vh) entry-crossing calc(20vh + var(--w) * 24vh);
+    }
+    @keyframes word-on { from { color: theme('colors.quiet'); } to { color: theme('colors.ink'); } }
+  }
+}
+
 /* ---------- Footer dot pattern ----------
    Fills the empty margins on both sides of the 1200px column, next to the footer links only.
    DotField hides it below 1280px, where there is no margin to fill. */

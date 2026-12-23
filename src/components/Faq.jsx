@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { ArrowRight, Button, Container, MailIcon } from './ui';
+import { ArrowRight, Button, Container, MailIcon, ScrubText } from './ui';
 import { faqs, links } from '../data';
 
 // FAQPage structured data: the same questions and answers in a form search engines can parse.
@@ -100,9 +100,9 @@ export default function Faq() {
             <h2 id="faq-title" className="font-display text-[34px] leading-[1.05] md:text-[44px] lg:text-[56px]">
               <span className="block">Frequently asked</span> <span className="block">questions.</span>
             </h2>
-            <p className="geom-50 max-w-[640px] text-[19px] font-medium leading-[1.35] text-muted md:text-2xl">
+            <ScrubText className="geom-50 max-w-[640px] text-[19px] font-medium leading-[1.35] text-muted md:text-2xl">
               The short answers are here. For anything else, ask below.
-            </p>
+            </ScrubText>
             <div className="flex flex-wrap gap-2">
               <Button href={links.email} variant="secondary" size="sm">
                 <MailIcon size={16} />
