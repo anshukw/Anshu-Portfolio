@@ -209,7 +209,7 @@ function GlowWordmark() {
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-line bg-black">
+    <footer className="overflow-clip border-t border-line bg-black">
       <div className="relative isolate">
         <DotField />
         <Container className="flex flex-col gap-14 pt-16 md:gap-20 md:pt-20 lg:pt-24">
@@ -258,7 +258,7 @@ export default function Footer() {
         </Container>
       </div>
 
-      <div className="mt-12 md:mt-16 lg:mt-20">
+      <div className="wordmark-rise mt-12 md:mt-16 lg:mt-20">
         <GlowWordmark />
       </div>
     </footer>
