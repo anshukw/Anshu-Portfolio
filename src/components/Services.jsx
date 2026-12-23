@@ -26,6 +26,11 @@ export default function Services() {
           <div className="flex flex-col gap-2">
             <span className="text-[13px] font-medium text-on-ink/60">Performance</span>
             <span className="font-display text-[44px] leading-none">56 → 80+</span>
+            {/* The score's scale: a mark at 56, filled to 80. */}
+            <span aria-hidden="true" className="relative mt-3 block h-1.5 rounded-full bg-on-ink/10">
+              <span className="score-raise absolute inset-y-0 left-0 w-[80%] origin-left rounded-full bg-accent" />
+              <span className="absolute -inset-y-1 left-[56%] w-0.5 rounded-full bg-on-ink" />
+            </span>
           </div>
           <p className="text-[15px] leading-relaxed text-on-ink/70">
             Lighthouse score on a production site after Core Web Vitals tuning, tracked with GA4 and GTM.

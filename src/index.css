@@ -229,6 +229,10 @@
     }
     @keyframes word-on { from { color: theme('colors.quiet'); } to { color: theme('colors.ink'); } }
 
+    /* Services: the score climbs from 56 to 80 (0.7 = 56 / 80). */
+    .score-raise { animation: score-raise linear both; animation-timeline: view(); animation-range: entry-crossing 14vh entry-crossing var(--read); }
+    @keyframes score-raise { from { transform: scaleX(0.7); } }
+
     /* Rails fill at the reading line, so their tip always sits beside what you are reading. */
     .rail-fill {
       display: block;
