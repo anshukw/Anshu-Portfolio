@@ -18,7 +18,7 @@ export default {
         'on-ink': '#111111', // text on ink
         body: '#D4D5D8', // running text
         muted: '#9C9C9C', // secondary text
-        quiet: '#7D7D7D', // captions
+        quiet: '#8E8E8E', // captions; the darkest grey that stays readable (4.5:1) on every card colour
         line: '#282828', // borders
         'line-2': '#383838', // stronger borders
         accent: '#E8602A',
