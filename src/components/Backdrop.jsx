@@ -31,12 +31,14 @@ export default function Backdrop() {
     let present = null; // how far the diagram has got, in page px
     let light = 0;
     let loss = null; // the message lost to the last click
+    let real = null; // a request the page is really making
     const cursor = { x: 0, y: 0, tx: 0, ty: 0, on: 0, target: 0 };
 
     const layout = () => {
       view = viewOf(page);
       lines = lifelines(view);
       talk = conversation(page, view, lines);
+      if (real) talk.push(real);
       texts = measureText(TEXT, view);
       cards = [...document.querySelectorAll(CARDS)];
       loss = null;
@@ -78,6 +80,7 @@ export default function Backdrop() {
         visit(f, sent, lates, y, again);
         y = again + fall(f) + (lost ? delay(f, again) : Math.max(...lates));
       }
+      return y;
     };
 
     const draw = (time) => {
@@ -88,7 +91,12 @@ export default function Backdrop() {
       view = viewOf(page);
       const height = parseFloat(canvas.style.height);
       const reading = view.top + view.height * READ;
-      present = still ? view.top + height * 2 : clamp((present ?? view.top) + (reading - (present ?? view.top)) * ease(160), reading - view.height, reading + view.height);
+
+      // A real request keeps time moving by itself: across, then slowly while the server works, then back.
+      if (real && Math.abs(real.y - reading) > view.height * 1.5) real = null;
+      if (real) real.reached = real.answered ? follow(real, () => {}) : real.y + fall(real.flights[0]) + 40 * (1 - Math.exp((real.sent - time) / 1500));
+      const target = Math.max(reading, real?.reached ?? 0);
+      present = still ? view.top + height * 2 : clamp((present ?? view.top) + (target - (present ?? view.top)) * ease(160), target - view.height, target + view.height);
       cursor.x += (cursor.tx - cursor.x) * ease(75);
       cursor.y += (cursor.ty - cursor.y) * ease(75);
       cursor.on += (cursor.target - cursor.on) * ease(130);
@@ -129,6 +137,7 @@ export default function Backdrop() {
             });
             if (faint) return;
             if (f.label) labels.push([f, sent, f.label]);
+            if (f.result) labels.push([{ from: f.to, to: f.from }, sent + fall(f) + lates[0], f.result, -1]);
             if (f.from !== lines.browser) busy.push([f.from, before, sent + (lates.length - 1) * PITCH]);
             if (loss?.flight === f && age > 460) labels.push([f, again, 'retransmit']);
           });
@@ -169,7 +178,7 @@ export default function Backdrop() {
         return [box.left / view.scale - view.left, box.top / view.scale + view.top, box.width / view.scale, box.height / view.scale];
       });
       ctx.font = '500 11px "Cal Sans", sans-serif';
-      for (const [f, sent, full] of labels) {
+      for (const [f, sent, full, lean = 1] of labels) {
         const side = f.to > f.from ? 1 : -1;
         const fits = (label) => {
           const long = ctx.measureText(label).width + 16;
@@ -180,7 +189,7 @@ export default function Backdrop() {
         if (!label) continue;
         ctx.save();
         ctx.translate(f.from, sent);
-        ctx.rotate(Math.atan(lines.slope) * side);
+        ctx.rotate(Math.atan(lines.slope) * side * lean);
         ctx.globalAlpha = 0.62 * clamp((present - sent) / 12);
         ctx.textAlign = side > 0 ? 'left' : 'right';
         ctx.fillText(label, 10 * side, -6);
@@ -200,6 +209,7 @@ export default function Backdrop() {
         ctx.stroke();
       }
       ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      if (real && !real.answered) busy.push([lines.api, real.y + fall(real.flights[0]), present]);
       for (const [x, from, to] of busy) if (present > from) ctx.fillRect(x - 1.5, from, 3, Math.min(to, present) - from);
       if (lines.db) {
         ctx.textAlign = 'center';
@@ -213,10 +223,11 @@ export default function Backdrop() {
       lightRef.current.style.transform = `translate(${light.toFixed(1)}px, ${reading.toFixed(1)}px)`;
 
       const moving =
-        Math.abs(reading - present) > 0.3 ||
+        Math.abs(target - present) > 0.3 ||
         Math.abs(cursor.target - cursor.on) > 0.01 ||
         (cursor.on > 0.01 && Math.hypot(cursor.tx - cursor.x, cursor.ty - cursor.y) > 0.3) ||
-        (loss && age < 1800);
+        (loss && age < 1800) ||
+        (real && !real.answered);
       if (moving && !still) wake();
       else last = 0;
     };
@@ -266,6 +277,18 @@ export default function Backdrop() {
       loss = { ...best, at: performance.now(), waited: 0 };
       wake();
     };
+    const onWire = ({ detail }) => {
+      const { browser, api, db } = lines;
+      if (detail.label) {
+        real = { y: present, sent: performance.now(), flights: [{ from: browser, to: api, wait: 0, label: db && detail.label }] };
+        talk.push(real);
+      } else if (detail.done && real && !real.answered) {
+        const arrived = real.y + fall(real.flights[0]);
+        if (detail.answer) real.flights.push({ from: api, to: browser, wait: Math.max(12, present - arrived), result: db && detail.answer });
+        real.answered = true;
+      }
+      wake();
+    };
 
     const end = new AbortController();
     const { signal } = end;
@@ -279,6 +302,7 @@ export default function Backdrop() {
       window.addEventListener('pointermove', onMove, { passive: true, signal });
       window.addEventListener('pointerdown', onDown, { passive: true, signal });
       window.addEventListener('pointerup', onUp, { signal });
+      window.addEventListener('wire', onWire, { signal });
       document.documentElement.addEventListener('pointerleave', onLeave, { signal });
     }
     return () => {

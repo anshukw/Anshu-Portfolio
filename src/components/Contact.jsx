@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Button, Container, GithubIcon, InstagramIcon, LinkedInIcon, MailIcon, ScrubText } from './ui';
 import { links } from '../data';
+import { onTheWire } from '../wire';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
@@ -30,13 +31,16 @@ export default function Contact() {
     e.preventDefault();
     const form = e.currentTarget;
     setStatus('sending');
+    const answer = onTheWire('POST /contact'); // the backdrop draws this request while it runs
     try {
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+      answer(res.ok ? `${res.status} OK` : res.status);
       const data = await res.json();
       if (!data.success) throw new Error(data.message || 'Submission failed');
       setStatus('success');
       form.reset();
     } catch (err) {
+      answer(); // offline: nothing came back
       console.error('Contact form:', err);
       setStatus('error');
     }

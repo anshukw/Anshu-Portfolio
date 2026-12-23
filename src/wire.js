@@ -118,6 +118,17 @@ export function conversation(page, view, lines) {
   return all;
 }
 
+/**
+ * Tells the backdrop about a request the page really makes, so it is drawn as it happens. Call the result
+ * with the answer, or with nothing if none came.
+ */
+export function onTheWire(label) {
+  const tell = (detail) => window.dispatchEvent(new CustomEvent('wire', { detail }));
+  const sent = performance.now();
+  tell({ label });
+  return (status) => tell({ done: true, answer: status && `${status} · ${Math.round(performance.now() - sent)} ms` });
+}
+
 /* ---------- Keeping text clean ---------- */
 
 /** Line boxes of text that sits directly on the backdrop, relative to their element. */
