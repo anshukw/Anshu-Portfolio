@@ -84,6 +84,7 @@ function GlowWordmark() {
     const target = { x: 0, y: 0 };
     let hovering = false;
     let raf = 0;
+    let watch;
     let start = performance.now();
 
     const toSvg = (cx, cy) => {
@@ -134,11 +135,17 @@ function GlowWordmark() {
         spot.setAttribute('cy', pos.y);
         raf = requestAnimationFrame(tick);
       };
-      raf = requestAnimationFrame(tick);
+      // Only while the word is on screen.
+      watch = new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(raf);
+        if (entry.isIntersecting) raf = requestAnimationFrame(tick);
+      });
+      watch.observe(svg);
     }
 
     return () => {
       cancelAnimationFrame(raf);
+      watch?.disconnect();
       svg.removeEventListener('pointermove', onMove);
       svg.removeEventListener('pointerleave', onLeave);
     };
