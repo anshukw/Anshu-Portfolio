@@ -109,7 +109,7 @@ npm run dev
 | Command | What it does |
 | :--- | :--- |
 | `npm run dev` | Start the dev server with hot reload |
-| `npm run build` | Build the production site into `dist/` |
+| `npm run build` | Build the production site into `dist/` and prerender the page to HTML |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Check the code with ESLint |
 
