@@ -123,7 +123,7 @@ function Portrait() {
       <div className="absolute inset-x-px bottom-[88px] top-0 overflow-x-clip">
         <img
           src={portrait}
-          alt="Anshu Kushwaha"
+          alt="Anshu Kushwaha, full stack developer in Navi Mumbai"
           width="800"
           height="785"
           fetchPriority="high"
@@ -175,7 +175,7 @@ export default function Hero() {
             </h1>
 
             <p style={{ '--i': 2 }} className="appear mt-6 max-w-[680px] text-[17px] font-medium leading-[1.4] text-muted md:text-xl">
-              I'm Anshu, a backend-focused full stack developer. I design REST APIs and data models, lock them down with
+              I'm Anshu Kushwaha, a backend-focused full stack developer. I design REST APIs and data models, lock them down with
               2FA and role-based access, and ship them with Docker and GitHub Actions.
             </p>
 
