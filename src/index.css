@@ -218,6 +218,34 @@
   .backdrop { visibility: hidden; }
 }
 
+/* ---------- Hero scan ----------
+   The hero pins for a moment while Portrait.jsx turns the photo into dots. --scan is how far down
+   the photo the line is, --card fades the card once the dots have left it. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-photo {
+    -webkit-mask-image: linear-gradient(transparent var(--scan, -2%), #000 calc(var(--scan, -2%) + 1%));
+    mask-image: linear-gradient(transparent var(--scan, -2%), #000 calc(var(--scan, -2%) + 1%));
+  }
+  .hero-copy { position: relative; z-index: 21; } /* the photo's rows pass behind the text */
+  .portrait-card { opacity: var(--card, 1); }
+  .hero-portrait[data-gone] .portrait-card { visibility: hidden; }
+
+  /* Only where the whole card fits below the navbar, so not on a phone held sideways. */
+  @media (max-width: 1023.98px) and (min-height: 590px), (max-width: 380px) and (min-height: 547px) {
+    .portrait-track::after { content: ''; display: block; height: 70vh; } /* room to stay pinned */
+    .portrait-pin { position: sticky; top: max(84px, 50vh - 270px); }
+  }
+  @media (min-width: 1024px) {
+    .hero-track::after { content: ''; display: block; height: 75vh; }
+    .hero-pin { position: sticky; top: min(192px, 100vh - 556px); }
+  }
+  /* The text is taller here (iPad held sideways). */
+  @media (min-width: 1024px) and (max-width: 1099.98px) and (min-height: 640px) {
+    .hero-pin { top: min(192px, 100vh - 624px); }
+  }
+}
+
 /* ---------- Scroll story ----------
    The page follows one request: orange is work in progress, green is done. Everything here is
    driven by the scroll position in plain CSS, so native scrolling is untouched and there is no
@@ -260,6 +288,15 @@
       animation-range: normal, exit-crossing 12px exit-crossing calc(100% + 40px);
     }
     @keyframes line-leave { to { opacity: 0; transform: translateY(-28px) scale(0.96); } }
+
+    /* Pinned hero (large screens): lines wait for the pin to end, then leave from the top down. */
+    @media (min-width: 1024px) {
+      .hero-track { view-timeline: --hero block; }
+      .hero-copy > .appear {
+        animation-timeline: auto, --hero;
+        animation-range: normal, exit-crossing calc(75vh - 40px + var(--i) * 70px) exit-crossing calc(75vh + 130px + var(--i) * 90px);
+      }
+    }
 
     /* Hero: the product window opens towards you like a laptop screen. */
     .hero-window {

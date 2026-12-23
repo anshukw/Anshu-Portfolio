@@ -104,59 +104,61 @@ export default function Hero() {
   return (
     <section id="top" className="pt-20 md:pt-28 lg:pt-[120px]">
       <Container>
-        <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
-          <div className="hero-copy flex flex-col items-center text-center lg:items-start lg:text-left">
-            <span
-              style={{ '--i': 0 }}
-              className="appear inline-flex h-7 items-center gap-2 rounded-full border border-white/[0.08] bg-surface p-[3px] pr-3 text-[12.5px] font-medium leading-none shadow-raised"
-            >
-              <span className="inline-flex h-5 items-center gap-1.5 rounded-full bg-ok-bg px-2 text-ok">
-                <span className="live size-1.5 rounded-full bg-ok" />
-                Available
+        <div className="hero-track">
+          <div className="hero-pin mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
+            <div className="hero-copy flex flex-col items-center text-center lg:items-start lg:text-left">
+              <span
+                style={{ '--i': 0 }}
+                className="appear inline-flex h-7 items-center gap-2 rounded-full border border-white/[0.08] bg-surface p-[3px] pr-3 text-[12.5px] font-medium leading-none shadow-raised"
+              >
+                <span className="inline-flex h-5 items-center gap-1.5 rounded-full bg-ok-bg px-2 text-ok">
+                  <span className="live size-1.5 rounded-full bg-ok" />
+                  Available
+                </span>
+                <span className="text-body">Full-stack &amp; backend roles</span>
               </span>
-              <span className="text-body">Full-stack &amp; backend roles</span>
-            </span>
 
-            <h1
-              style={{ '--i': 1 }}
-              className="appear mt-6 font-display text-[36px] leading-[1.08] min-[375px]:text-[42px] md:text-[60px] lg:text-[64px]"
-            >
-              I build secure APIs and the dashboards that run on them.
-            </h1>
+              <h1
+                style={{ '--i': 1 }}
+                className="appear mt-6 font-display text-[36px] leading-[1.08] min-[375px]:text-[42px] md:text-[60px] lg:text-[64px]"
+              >
+                I build secure APIs and the dashboards that run on them.
+              </h1>
 
-            <p style={{ '--i': 2 }} className="appear mt-6 max-w-[680px] text-[17px] font-medium leading-[1.4] text-muted md:text-xl">
-              I'm Anshu Kushwaha, a backend-focused full stack developer. I design REST APIs and data models, lock them down with
-              2FA and role-based access, and ship them with Docker and GitHub Actions.
-            </p>
+              <p style={{ '--i': 2 }} className="appear mt-6 max-w-[680px] text-[17px] font-medium leading-[1.4] text-muted md:text-xl">
+                I'm Anshu Kushwaha, a backend-focused full stack developer. I design REST APIs and data models, lock them down with
+                2FA and role-based access, and ship them with Docker and GitHub Actions.
+              </p>
 
-            <div style={{ '--i': 3 }} className="appear mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center lg:justify-start">
-              <Button href="#work" size="xl" className="sm:min-w-[230px]">
-                See my work
-                <ArrowRight />
-              </Button>
-              <Button href={links.cv} external variant="secondary" size="xl" className="sm:min-w-[230px]">
-                <FileIcon />
-                Download resume
-              </Button>
+              <div style={{ '--i': 3 }} className="appear mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center lg:justify-start">
+                <Button href="#work" size="xl" className="sm:min-w-[230px]">
+                  See my work
+                  <ArrowRight />
+                </Button>
+                <Button href={links.cv} external variant="secondary" size="xl" className="sm:min-w-[230px]">
+                  <FileIcon />
+                  Download resume
+                </Button>
+              </div>
+
+              <div style={{ '--i': 4 }} className="appear mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted lg:justify-start">
+                <span className="inline-flex items-center gap-1.5">
+                  <PinIcon />
+                  Navi Mumbai, India
+                </span>
+                <a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 no-underline text-muted transition-colors hover:text-ink">
+                  <GithubIcon size={15} />
+                  GitHub
+                </a>
+                <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 no-underline text-muted transition-colors hover:text-ink">
+                  <LinkedInIcon size={15} />
+                  LinkedIn
+                </a>
+              </div>
             </div>
 
-            <div style={{ '--i': 4 }} className="appear mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted lg:justify-start">
-              <span className="inline-flex items-center gap-1.5">
-                <PinIcon />
-                Navi Mumbai, India
-              </span>
-              <a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 no-underline text-muted transition-colors hover:text-ink">
-                <GithubIcon size={15} />
-                GitHub
-              </a>
-              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 no-underline text-muted transition-colors hover:text-ink">
-                <LinkedInIcon size={15} />
-                LinkedIn
-              </a>
-            </div>
+            <Portrait />
           </div>
-
-          <Portrait />
         </div>
 
         <div style={{ '--i': 5 }} className="appear mx-auto mt-14 max-w-[1040px] md:mt-20">

@@ -1,6 +1,6 @@
 // The page as a time-sequence diagram, the way engineers draw network traffic: the client's lifeline
 // runs down the left margin, the server's down the right, and time runs down the page.
-// Backdrop draws it. Lengths are layout px, y counts from the top of the page.
+// Backdrop draws it. Portrait lays the photo on it. Lengths are layout px, y counts from the top of the page.
 import { experience, faqs, projects, services, stack } from './data';
 
 export const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
@@ -11,6 +11,7 @@ export const smooth = (a, b, n) => {
 
 export const READ = 0.58; // the present is this far down the screen (--read in index.css, from the other end)
 export const PITCH = 8; // distance between messages sent back to back
+export const LANES = 10; // messages the photo is split into: TCP's initial window (RFC 6928)
 const START = 100; // where the first message leaves
 const GAP = 10; // pause between an arrival and the answer
 
@@ -64,6 +65,40 @@ export function lifelines({ width, drawn }) {
   return { browser, api, db: roomy ? width - browser : null, wide, run, slope: (clamp(run * 0.085, 44, drawn * 0.125) * pace) / run };
 }
 
+/** The stretch of scrolling the photo is pinned for. Large screens pin the whole hero, small ones only the photo. */
+export function pinOf(figure, page) {
+  for (const track of [figure.closest('.hero-track'), figure.closest('.portrait-track')]) {
+    const pinned = track.firstElementChild;
+    const travel = track.offsetHeight - pinned.offsetHeight;
+    if (travel > 40) return { start: pageTop(track, page) - parseFloat(getComputedStyle(pinned).top), travel };
+  }
+  return null;
+}
+
+/* ---------- The photo on the wire ---------- */
+
+/** The photo as dots, row by row. Portrait fills this in, and Backdrop draws the dots that have landed. */
+export const photo = { dots: [] };
+
+/** Where the server starts sending it: on screen while the photo comes apart, but after everything said before it. */
+export const photoTop = (pin, view, { run, slope }) =>
+  Math.max(pin.start + pin.travel * 0.6 + view.drawn * 0.62, START + 7 * (run * slope + GAP) + 50);
+
+/** How far dot i has flown (0 to 1) when the pin is p of the way through. The top row leaves first. */
+export const flown = (i, p) => clamp((p - 0.44 - (i / photo.dots.length) * 0.34) / 0.22);
+
+/** How many dots have landed by then. They land in the order they left. */
+export const landed = (p) => Math.ceil(clamp((p - 0.66) / 0.34) * photo.dots.length);
+
+/** On a short lane the dots would lie on top of each other, so only every nth one stays. */
+export const spacing = (run) => Math.max(1, Math.round((2.2 * photo.dots.length) / LANES / run));
+
+/** Where dot i lands: its lane, and how far along. The first byte sent is the furthest ahead. */
+export function seat(i) {
+  const perLane = Math.ceil(photo.dots.length / LANES);
+  return [Math.floor(i / perLane), 1 - (i % perLane) / perLane];
+}
+
 /* ---------- What is said ---------- */
 
 const sections = [
@@ -102,6 +137,14 @@ export function conversation(page, view, lines) {
   const answer = (label, count) => [...lookup, reply(label, { count, wait: db ? GAP : think })];
 
   const all = [{ y: START, flights: opening(send, reply) }];
+
+  const figure = document.querySelector('.hero-portrait');
+  const pin = figure && pinOf(figure, page);
+  if (pin) {
+    const y = photoTop(pin, view, lines);
+    all.push({ y: y - drop - 26, flights: [send('GET /portrait.webp', { wait: 0 })] });
+    all.push({ y, pin, flights: [reply('200 OK', { wait: 0, count: LANES, faint: true })] });
+  }
 
   for (const { id, rows, cards, names } of sections) {
     const section = document.getElementById(id);

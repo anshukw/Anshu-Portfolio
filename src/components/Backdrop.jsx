@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { PITCH, READ, clamp, clearText, conversation, lifelines, measureText, smooth, viewOf } from '../wire';
+import { LANES, PITCH, READ, clamp, clearText, conversation, landed, lifelines, measureText, photo, seat, smooth, spacing, viewOf } from '../wire';
 
 const OVERSCAN = 200; // px drawn beyond the screen, so fast scrolling never shows an edge
 const JAM = 44; // the longest a message waits at the cursor, in px of time
@@ -32,6 +32,7 @@ export default function Backdrop() {
     let light = 0;
     let loss = null; // the message lost to the last click
     let real = null; // a request the page is really making
+    let picture = null; // the landed photo
     const cursor = { x: 0, y: 0, tx: 0, ty: 0, on: 0, target: 0 };
 
     const layout = () => {
@@ -42,6 +43,7 @@ export default function Backdrop() {
       texts = measureText(TEXT, view);
       cards = [...document.querySelectorAll(CARDS)];
       loss = null;
+      picture = null;
       if (still) light = view.width / 2;
 
       density = Math.min((window.devicePixelRatio || 1) * view.scale, 2);
@@ -129,7 +131,7 @@ export default function Backdrop() {
         for (const exchange of near) {
           follow(exchange, (f, sent, lates, before, again) => {
             lates.forEach((late, i) => {
-              if (Boolean(i) !== faint) return;
+              if (Boolean(i || f.faint) !== faint) return;
               const start = sent + i * PITCH;
               trace(f, start, late, loss?.flight === f && loss.i === i ? loss.t : 1);
               const t = (present - start) / fall(f);
@@ -168,7 +170,36 @@ export default function Backdrop() {
         });
       }
 
+      // The dots of the photo that have landed on their lanes. Once all of them have, they are kept as a picture.
       ctx.fillStyle = '#fff';
+      const answer = near.find((e) => e.pin);
+      const count = answer ? landed((view.top - answer.pin.start) / answer.pin.travel) : 0;
+      if (count) {
+        const f = answer.flights[0];
+        const lates = Array.from({ length: LANES }, (_, i) => delay(f, answer.y + i * PITCH));
+        const lay = (on) => {
+          for (let i = 0, step = spacing(lines.run); i < count; i += step) {
+            const [lane, along] = seat(i);
+            on.globalAlpha = 0.12 + photo.dots[i].tone * 0.6;
+            on.fillRect(f.from + (f.to - f.from) * along - 1.1, yAt(f, answer.y + lane * PITCH, lates[lane], along) - 0.65, 2.2, 1.3);
+          }
+        };
+        if (count < photo.dots.length || Math.max(...lates) > 0.2) lay(ctx);
+        else {
+          const y = Math.floor(answer.y) - 2;
+          if (picture?.dots !== photo.dots) {
+            picture = document.createElement('canvas');
+            Object.assign(picture, { dots: photo.dots, width: canvas.width, height: Math.ceil((lines.run * lines.slope + LANES * PITCH) * density) });
+            const on = picture.getContext('2d');
+            on.setTransform(density, 0, 0, density, 0, -y * density);
+            on.fillStyle = '#fff';
+            lay(on);
+          }
+          ctx.globalAlpha = 1;
+          ctx.drawImage(picture, 0, y, picture.width / density, picture.height / density);
+        }
+      }
+
       const nearby = texts.filter(({ el }) => {
         const box = el.getBoundingClientRect();
         return box.bottom > -OVERSCAN * view.scale && box.top < window.innerHeight + OVERSCAN * view.scale;
@@ -264,6 +295,7 @@ export default function Backdrop() {
       const [x, y] = place(e);
       let best = { away: 240 };
       for (const exchange of talk) {
+        if (exchange.pin) continue;
         follow(exchange, (flight, sent, lates) =>
           lates.forEach((late, i) => {
             const t = (x - flight.from) / (flight.to - flight.from);
