@@ -95,3 +95,32 @@ export function conversation(page, view, lines) {
   }
   return all;
 }
+
+/* ---------- Keeping text clean ---------- */
+
+/** Line boxes of text that sits directly on the backdrop, relative to their element. */
+export function measureText(selector, { scale }) {
+  const range = document.createRange();
+  return [...document.querySelectorAll(selector)].map((el) => {
+    range.selectNodeContents(el);
+    const box = el.getBoundingClientRect();
+    const rows = el.matches('.marquee') ? [box] : [...range.getClientRects()].filter((r) => r.width > 4); // its words move
+    return { el, rows: rows.map((r) => [(r.left - box.left) / scale, (r.top - box.top) / scale, r.width / scale, r.height / scale]) };
+  });
+}
+
+/** Fades whatever is drawn behind that text, so nothing runs through the words. */
+export function clearText(ctx, texts, { scale, left }, top) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.globalAlpha = 0.34;
+  for (const { el, rows } of texts) {
+    const box = el.getBoundingClientRect();
+    for (const [dx, dy, w, h] of rows) {
+      const x = box.left / scale - left + dx;
+      const y = box.top / scale + top + dy;
+      for (let k = 0; k < 6; k++) ctx.fillRect(x - 14 + k * 3, y - 7 + k * 2, w + 28 - k * 6, h + 14 - k * 4); // nested, for a soft edge
+    }
+  }
+  ctx.restore();
+}

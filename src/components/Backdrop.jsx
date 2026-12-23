@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { PITCH, READ, clamp, conversation, lifelines, viewOf } from '../wire';
+import { PITCH, READ, clamp, clearText, conversation, lifelines, measureText, viewOf } from '../wire';
 
 const OVERSCAN = 200; // px drawn beyond the screen, so fast scrolling never shows an edge
+const TEXT = '.hero-copy > *, .tools-label, .marquee, main h2, .scrub'; // sits right on the backdrop
+const CARDS = '.hero-portrait > .portrait-card:first-child, .deck-item'; // cover it
 
 /**
  * The wire behind the page. Down the page is forward in time, so the finished diagram only has to be
@@ -20,7 +22,7 @@ export default function Backdrop() {
     if (!ctx) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let view, lines, talk, density;
+    let view, lines, talk, texts, cards, density;
     let raf = 0;
     let last = 0;
     let present = null; // how far the diagram has got, in page px
@@ -30,6 +32,8 @@ export default function Backdrop() {
       view = viewOf(page);
       lines = lifelines(view);
       talk = conversation(page, view, lines);
+      texts = measureText(TEXT, view);
+      cards = [...document.querySelectorAll(CARDS)];
       if (still) light = view.width / 2;
 
       density = Math.min((window.devicePixelRatio || 1) * view.scale, 2);
@@ -107,9 +111,20 @@ export default function Backdrop() {
       }
 
       ctx.fillStyle = '#fff';
+      const nearby = texts.filter(({ el }) => {
+        const box = el.getBoundingClientRect();
+        return box.bottom > -OVERSCAN * view.scale && box.top < window.innerHeight + OVERSCAN * view.scale;
+      });
+      const taken = [...nearby.map(({ el }) => el), ...cards].map((el) => {
+        const box = el.getBoundingClientRect();
+        return [box.left / view.scale - view.left, box.top / view.scale + view.top, box.width / view.scale, box.height / view.scale];
+      });
       ctx.font = '500 11px "Cal Sans", sans-serif';
       for (const [f, sent, label] of labels) {
         const side = f.to > f.from ? 1 : -1;
+        const long = ctx.measureText(label).width + 16;
+        const left = side > 0 ? f.from : f.from - long;
+        if (taken.some(([x, y, w, h]) => left < x + w + 4 && left + long > x - 4 && sent - 18 < y + h && sent + 8 > y)) continue;
         ctx.save();
         ctx.translate(f.from, sent);
         ctx.rotate(Math.atan(lines.slope) * side);
@@ -119,6 +134,7 @@ export default function Backdrop() {
         ctx.restore();
       }
       ctx.globalAlpha = 1;
+      clearText(ctx, nearby, view, view.top);
 
       // Lifelines: bright at the present, faint after it, and thick while a server is working.
       for (const [from, to, colour] of [[64, present, upToNow(0.2, 0.8, 90)], [present, top + height, 'rgba(255,255,255,0.07)']]) {

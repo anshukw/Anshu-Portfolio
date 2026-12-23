@@ -177,7 +177,7 @@ export default function Hero() {
 
         {/* Tool marquee */}
         <div className="mt-16 flex flex-col items-center gap-5 md:mt-20">
-          <span className="text-sm font-medium text-quiet">Tools I ship with</span>
+          <span className="tools-label text-sm font-medium text-quiet">Tools I ship with</span>
           <div className="marquee w-full overflow-hidden">
             <div className="marquee-track flex w-max gap-12">
               {[0, 1].map((copy) => (

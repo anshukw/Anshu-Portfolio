@@ -12,8 +12,8 @@ const dailyStack = stack.map((s) => s.main);
  */
 export default function Portrait() {
   return (
-    <figure style={{ '--i': 4 }} className="appear relative mx-auto aspect-[4/5.6] w-full max-w-[360px] lg:m-0 lg:max-w-none">
-      <div className="absolute inset-x-0 bottom-0 top-[26%] overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-surface-2 to-surface shadow-float">
+    <figure style={{ '--i': 4 }} className="hero-portrait appear relative mx-auto aspect-[4/5.6] w-full max-w-[360px] lg:m-0 lg:max-w-none">
+      <div className="portrait-card absolute inset-x-0 bottom-0 top-[26%] overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-surface-2 to-surface shadow-float">
         <div
           aria-hidden="true"
           className="absolute left-1/2 top-[-40%] size-[115%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(255,255,255,0.13),transparent)]"
