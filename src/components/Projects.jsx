@@ -357,14 +357,20 @@ function Features({ items }) {
   );
 }
 
-function FeaturedProject({ project }) {
+function ProjectCard({ project, index }) {
   const Preview = previews[project.id];
+  const flipped = index % 2 === 1;
   return (
-    <article data-reveal className="card-lift grid grid-cols-1 gap-2 rounded-3xl bg-plate p-2 shadow-well lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <div className="flex flex-col gap-6 rounded-[18px] bg-surface p-6 shadow-raised md:p-8">
-        <div className="flex items-center justify-between">
-          <span className="text-[13px] font-medium text-quiet">01 · Featured</span>
-        </div>
+    <article
+      className={`deck-card card-lift grid grid-cols-1 gap-2 rounded-3xl bg-plate p-2 shadow-well ${
+        flipped ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]'
+      }`}
+    >
+      <div className={`flex flex-col gap-5 rounded-[18px] bg-surface p-6 shadow-raised md:p-8 ${flipped ? 'lg:order-2' : ''}`}>
+        <span className="text-[13px] font-medium text-quiet">
+          0{index + 1}
+          {index === 0 && ' · Featured'}
+        </span>
         <div className="flex flex-col gap-3">
           <h3 className="font-display text-[26px] leading-[1.15] md:text-[32px]">{project.title}</h3>
           <p className="text-[17px] font-medium leading-[1.4] text-muted">{project.headline}</p>
@@ -378,40 +384,14 @@ function FeaturedProject({ project }) {
           <Links project={project} />
         </div>
       </div>
-      <div className="min-h-[300px] p-2 md:p-4" aria-hidden="true">
+      <div className={`p-2 md:p-4 lg:h-auto ${index === 0 ? 'min-h-[300px]' : 'h-[320px]'}`} aria-hidden="true">
         <Preview />
-      </div>
-    </article>
-  );
-}
-
-function ProjectCard({ project, index }) {
-  const Preview = previews[project.id];
-  return (
-    <article data-reveal style={{ '--i': index }} className="card-lift flex flex-col gap-2 rounded-3xl bg-plate p-2 shadow-well">
-      <div className="h-[300px] p-2 md:p-3" aria-hidden="true">
-        <Preview />
-      </div>
-      <div className="flex flex-1 flex-col gap-4 rounded-[18px] bg-surface p-6 shadow-raised">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-display text-[22px] leading-[1.2]">{project.title}</h3>
-          <span className="text-[13px] font-medium text-quiet">0{index + 2}</span>
-        </div>
-        <p className="text-[15px] font-medium leading-[1.45] text-muted">{project.headline}</p>
-        <Features items={project.features} />
-        <div className="mt-auto flex flex-col gap-4 pt-1">
-          <p className="text-[13px] text-quiet">
-            Built with <span className="text-body">{project.tech.join(', ')}</span>
-          </p>
-          <Links project={project} />
-        </div>
       </div>
     </article>
   );
 }
 
 export default function Projects() {
-  const [featured, ...rest] = projects;
   return (
     <Section id="work" label>
       <SectionHeading
@@ -419,14 +399,14 @@ export default function Projects() {
         title="Projects that are live, and open source."
         lead="Each one is deployed with a public demo and its full source on GitHub."
       />
-      <div className="mt-12 flex flex-col gap-4 md:mt-16">
-        <FeaturedProject project={featured} />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {rest.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
-          ))}
-        </div>
-      </div>
+      {/* On large screens each card pins and the next one slides over it. */}
+      <ol className="deck m-0 mt-12 flex list-none flex-col gap-4 p-0 md:mt-16" style={{ '--n': projects.length }}>
+        {projects.map((p, i) => (
+          <li key={p.id} data-reveal className="deck-item" style={{ '--k': i }}>
+            <ProjectCard project={p} index={i} />
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

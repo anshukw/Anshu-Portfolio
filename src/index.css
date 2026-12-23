@@ -245,6 +245,38 @@
       animation-range: entry-crossing var(--read) entry-crossing calc(100% + var(--read));
     }
     .fill-in { animation: grow-x linear both; animation-timeline: view(); animation-range: entry-crossing 12vh entry-crossing var(--read); }
+
+    /* Projects: a deck. Each card pins under the navbar, the next slides over it, and the ones
+       below step back. On short screens a card pins once its bottom edge (--h) is in view, so its
+       links are never cut off. */
+    @media (min-width: 1024px) and (min-height: 560px) {
+      .deck { view-timeline: --deck block; gap: 28vh; } /* the gap is how long each card has the screen to itself */
+      .deck-item { --h: 560px; position: sticky; top: min(88px + var(--k) * 14px, 100vh - var(--h)); }
+      .deck-item:first-child { --h: 648px; }
+      .deck-item:focus-within { z-index: 1; } /* a covered card comes forward for keyboard users */
+      .deck-card { position: relative; transform-origin: 50% 0; }
+      .deck-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: theme('colors.page');
+        opacity: 0;
+        pointer-events: none;
+      }
+      .deck-item:focus-within .deck-card::after { visibility: hidden; }
+      .deck-item:not(:last-child) .deck-card::after { animation-name: deck-dim; }
+      .deck-card { animation-name: deck-back; }
+      .deck-card, .deck-card::after {
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --deck;
+        animation-range: exit-crossing calc(var(--k) / var(--n) * 100%) exit-crossing 100%;
+      }
+      @keyframes deck-dim { 0%, 40% { opacity: 0; } 100% { opacity: 0.6; } }
+      @keyframes deck-back { to { transform: scale(calc(1 - (var(--n) - 1 - var(--k)) * 0.045)); } }
+    }
   }
 }
 
