@@ -110,6 +110,17 @@ const sections = [
   { id: 'contact', rows: 1 },
 ];
 
+/**
+ * The jobs of a release, as GitHub Actions runs them. `share` is how much of the run each one takes, `beside`
+ * the shorter jobs that run at the same time, and `idle` one that only waits for a person.
+ */
+const jobs = [
+  { name: 'test', share: 0.3, beside: [0.6, 0.8] },
+  { name: 'build', share: 0.3 },
+  { name: 'approve', share: 0.15, idle: true },
+  { name: 'deploy', share: 0.25 },
+];
+
 /** The start of the connection that delivered this page, with its real timings. The page is a file, so no database is asked. */
 function opening(send, reply) {
   const { quic, tls, trip, handshake, answer } = connection();
@@ -135,6 +146,14 @@ export function conversation(page, view, lines) {
   const lookup = db ? [{ from: api, to: db, wait: 8 }, { from: db, to: api, wait: 14 }] : [];
   const think = db ? 32 + 2 * (db - api) * slope : 14;
   const answer = (label, count) => [...lookup, reply(label, { count, wait: db ? GAP : think })];
+  // A change on its way to production: it stops at every job, and the API gets it when all of them are through.
+  const release = (top, bottom) => {
+    const at = (i) => browser + (run * (i + 1)) / (jobs.length + 1);
+    const work = bottom - top - drop;
+    const steps = jobs.map((job, i) => ({ from: at(i), to: i + 1 < jobs.length ? at(i + 1) : api, wait: work * job.share, job }));
+    steps.at(-1).result = 'live';
+    return { y: top, release: true, flights: [{ from: browser, to: at(0), wait: 0, label: 'git push' }, ...steps] };
+  };
 
   const all = [{ y: START, flights: opening(send, reply) }];
 
@@ -149,7 +168,10 @@ export function conversation(page, view, lines) {
   for (const { id, rows, cards, names } of sections) {
     const section = document.getElementById(id);
     if (!section) continue;
-    all.push({ y: pageTop(section.querySelector('h2'), page) - 2 * drop - think + 6, flights: [send(`GET /${id}`), ...answer('200 OK', rows)] });
+    const asked = pageTop(section.querySelector('h2'), page) - 2 * drop - think + 6;
+    const space = section.previousElementSibling;
+    if (space?.matches('.release') && space.offsetHeight) all.push(release(pageTop(space, page) + 24, asked + drop - 26)); // live just before the next request arrives
+    all.push({ y: asked, flights: [send(`GET /${id}`), ...answer('200 OK', rows)] });
     // Long sections then ask for their cards one by one. Pinned cards report a moving position, so add up their heights.
     const items = cards ? [...section.querySelectorAll(cards)] : [];
     let y = items.length ? pageTop(items[0].parentElement, page) : 0;

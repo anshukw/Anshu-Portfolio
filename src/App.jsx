@@ -27,6 +27,7 @@ export default function App() {
         <Hero />
         <Projects />
         <Services />
+        <div className="release" aria-hidden="true" />
         <Stack />
         <Experience />
         <Faq />

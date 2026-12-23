@@ -214,8 +214,13 @@
   will-change: transform;
 }
 
+/* Clear space after Services, where a release crosses the page. */
+.release { height: 200px; }
+@media (min-width: 640px) { .release { height: 280px; } }
+
 @media print, (prefers-contrast: more), (forced-colors: active) {
   .backdrop { visibility: hidden; }
+  .release { display: none; }
 }
 
 /* ---------- Hero scan ----------

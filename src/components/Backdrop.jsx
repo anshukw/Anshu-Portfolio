@@ -126,10 +126,12 @@ export default function Backdrop() {
       const heads = []; // x of everything on its way
       const labels = [];
       const busy = [];
+      const runs = [];
+      let live = null; // when a release reaches the API
       for (const faint of [false, true]) {
         ctx.beginPath();
         for (const exchange of near) {
-          follow(exchange, (f, sent, lates, before, again) => {
+          const end = follow(exchange, (f, sent, lates, before, again) => {
             lates.forEach((late, i) => {
               if (Boolean(i || f.faint) !== faint) return;
               const start = sent + i * PITCH;
@@ -140,9 +142,11 @@ export default function Backdrop() {
             if (faint) return;
             if (f.label) labels.push([f, sent, f.label]);
             if (f.result) labels.push([{ from: f.to, to: f.from }, sent + fall(f) + lates[0], f.result, -1]);
-            if (f.from !== lines.browser) busy.push([f.from, before, sent + (lates.length - 1) * PITCH]);
-            if (loss?.flight === f && age > 460) labels.push([f, again, 'retransmit']);
+            if (f.job) runs.push([f.from, before, sent, f.job]);
+            else if (f.from !== lines.browser) busy.push([f.from, before, sent + (lates.length - 1) * PITCH]);
+            if (loss?.flight === f && age > 460) labels.push([f, again, f.job ? 're-run' : 'retransmit']);
           });
+          if (exchange.release) live = end;
         }
         ctx.strokeStyle = faint ? upToNow(0.11, 0.6, 14) : upToNow(0.21, 1, 14);
         ctx.stroke();
@@ -229,12 +233,47 @@ export default function Backdrop() {
       ctx.globalAlpha = 1;
       clearText(ctx, nearby, view, view.top);
 
-      // Lifelines: bright at the present, faint after it, and thick while a server is working.
+      // The jobs of a release: their time on the runner, their name, and a tick once they are through.
+      for (const [x, begun, done, { name, beside = [], idle }] of runs) {
+        if (present < begun) continue;
+        ctx.fillStyle = `rgba(255,255,255,${idle ? 0.3 : 0.62})`;
+        [1, ...beside].forEach((long, i) => ctx.fillRect(x - (idle ? 0.5 : 1.5) + i * 7, begun, idle ? 1 : 3, Math.min(present - begun, (done - begun) * long)));
+        ctx.fillStyle = '#fff';
+        ctx.globalAlpha = 0.8 * clamp((present - begun) / 12);
+        ctx.fillText(name, x + 11 + beside.length * 7, begun + 13);
+        if (name === 'test') ctx.fillText('GitHub Actions', x - 2, begun - 12);
+        ctx.globalAlpha = clamp((present - done) / 8);
+        ctx.fillStyle = '#0F0F0F';
+        ctx.beginPath();
+        ctx.arc(x, done, 7.5, 0, 7);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.stroke();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x - 3.2, done + 0.2);
+        ctx.lineTo(x - 0.8, done + 2.6);
+        ctx.lineTo(x + 3.4, done - 2.4);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 1;
+      }
+
+      // Lifelines: bright at the present, faint after it, and thick while a server is working. A release starts the
+      // new version beside the old one, which only stops once the new one has taken over.
       for (const [from, to, colour] of [[64, present, upToNow(0.2, 0.8, 90)], [present, top + height, 'rgba(255,255,255,0.07)']]) {
         ctx.strokeStyle = colour;
         ctx.beginPath();
         for (const x of [lines.browser, lines.api, lines.db ?? lines.api]) {
           ctx.moveTo(x, from);
+          if (x === lines.api && live && live < present && to === present) {
+            ctx.lineTo(x, Math.min(to, live + 15));
+            ctx.moveTo(x + 6, live);
+            ctx.lineTo(x + 6, Math.min(to, live + 15));
+            if (to > live + 21) ctx.lineTo(x, live + 21);
+            else continue;
+          }
           ctx.lineTo(x, Math.max(from, to));
         }
         ctx.stroke();
