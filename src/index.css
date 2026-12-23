@@ -198,6 +198,26 @@
   .faq-item button:hover .faq-toggle { background: #3A3A3A; }
 }
 
+/* ---------- Backdrop ----------
+   Black and white: one canvas with the network diagram (Backdrop.jsx) and a soft light that follows
+   the messages. It is as tall as the page and scrolls with it, behind everything. */
+
+#root { position: relative; }
+.backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.backdrop-light {
+  position: absolute;
+  top: -420px;
+  left: -420px;
+  width: 840px;
+  height: 840px;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.031) 25%, rgba(255, 255, 255, 0.013) 52%, rgba(255, 255, 255, 0.003) 78%, transparent);
+  will-change: transform;
+}
+
+@media print, (prefers-contrast: more), (forced-colors: active) {
+  .backdrop { visibility: hidden; }
+}
+
 /* ---------- Scroll story ----------
    The page follows one request: orange is work in progress, green is done. Everything here is
    driven by the scroll position in plain CSS, so native scrolling is untouched and there is no

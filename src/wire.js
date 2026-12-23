@@ -1,0 +1,97 @@
+// The page as a time-sequence diagram, the way engineers draw network traffic: the client's lifeline
+// runs down the left margin, the server's down the right, and time runs down the page.
+// Backdrop draws it. Lengths are layout px, y counts from the top of the page.
+import { experience, faqs, projects, services, stack } from './data';
+
+export const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
+
+export const READ = 0.58; // the present is this far down the screen (--read in index.css, from the other end)
+export const PITCH = 8; // distance between messages sent back to back
+const START = 100; // where the first message leaves
+const GAP = 10; // pause between an arrival and the answer
+
+/* ---------- Geometry ---------- */
+
+const drawn = { width: 0, height: 0 };
+
+/**
+ * What is on screen now. `scale` is screen px per layout px: very large screens zoom the page. `drawn` is
+ * the screen height the diagram is laid out for. It ignores small changes, so nothing jumps when a phone
+ * hides its address bar.
+ */
+export function viewOf(page) {
+  const box = page.getBoundingClientRect();
+  const width = page.offsetWidth;
+  const scale = box.width / width;
+  const height = window.innerHeight / scale;
+  if (width !== drawn.width || Math.abs(height - drawn.height) > drawn.height / 4) Object.assign(drawn, { width, height });
+  return { scale, left: box.left / scale, top: -box.top / scale, width, height, drawn: drawn.height };
+}
+
+/** Top of an element on the page, ignoring transforms. */
+const pageTop = (el, page) => (el && el !== page.offsetParent ? el.offsetTop + pageTop(el.offsetParent, page) : 0);
+
+/**
+ * x of each lifeline and the slope of the messages between them. The database appears where the margin has
+ * room for it, and `wide` margins fit a label beside the cards too.
+ */
+export function lifelines({ width, drawn }) {
+  const column = Math.min(1200, width - (width < 640 ? 16 : 48)) - 28; // Container in ui.jsx
+  const margin = (width - column) / 2;
+  const roomy = margin >= 110;
+  const wide = margin >= 160;
+  const browser = Math.round(roomy ? Math.max(28, margin - (wide ? 132 : 106)) : margin / 2 - 2) + 0.5;
+  const api = roomy ? Math.round(width - margin + (wide ? 44 : 34)) + 0.5 : width - browser;
+  const run = api - browser;
+  return { browser, api, db: roomy ? width - browser : null, wide, run, slope: clamp(run * 0.072, 37, drawn * 0.106) / run };
+}
+
+/* ---------- What is said ---------- */
+
+const sections = [
+  { id: 'work', rows: projects.length, cards: '.deck-item', names: projects.map((p) => p.id) },
+  { id: 'services', rows: services.length },
+  { id: 'stack', rows: stack.length },
+  { id: 'experience', rows: experience.length, cards: '.company', names: experience.map((_, i) => i + 1) },
+  { id: 'faq', rows: faqs.length },
+  { id: 'contact', rows: 1 },
+];
+
+/** The start of the connection that delivered this page. The page is a file, so no database is asked. */
+const opening = (send, reply) => [
+  send('SYN', { wait: 0 }),
+  reply('SYN-ACK'),
+  send('ACK, GET /', { count: 2 }),
+  reply('200 OK', { wait: 26 }),
+];
+
+/**
+ * Every exchange on the page, in order. An exchange starts at `y` and is a list of flights, each sent
+ * `wait` px after the one before has arrived. A flight of several messages has one per item in the answer.
+ */
+export function conversation(page, view, lines) {
+  const { browser, api, db, wide, run, slope } = lines;
+  const drop = run * slope;
+  const send = (label, more) => ({ from: browser, to: api, wait: GAP, label, ...more });
+  const reply = (label, more) => ({ from: api, to: browser, wait: GAP, label, ...more });
+  // The API asks the database before it answers.
+  const lookup = db ? [{ from: api, to: db, wait: 8 }, { from: db, to: api, wait: 14 }] : [];
+  const think = db ? 32 + 2 * (db - api) * slope : 14;
+  const answer = (label, count) => [...lookup, reply(label, { count, wait: db ? GAP : think })];
+
+  const all = [{ y: START, flights: opening(send, reply) }];
+
+  for (const { id, rows, cards, names } of sections) {
+    const section = document.getElementById(id);
+    if (!section) continue;
+    all.push({ y: pageTop(section.querySelector('h2'), page) - 2 * drop - think + 6, flights: [send(`GET /${id}`), ...answer('200 OK', rows)] });
+    // Long sections then ask for their cards one by one. Pinned cards report a moving position, so add up their heights.
+    const items = cards ? [...section.querySelectorAll(cards)] : [];
+    let y = items.length ? pageTop(items[0].parentElement, page) : 0;
+    items.forEach((card, i) => {
+      all.push({ y: y - drop, flights: [send(wide && `GET /${id}/${names[i]}`), ...answer()] });
+      y += card.offsetHeight + (parseFloat(getComputedStyle(card.parentElement).rowGap) || 0);
+    });
+  }
+  return all;
+}

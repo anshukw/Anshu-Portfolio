@@ -27,6 +27,7 @@ The source code for my personal portfolio, designed and developed by me. It is a
 ### Features
 
 - **Dark, minimal design** with one variable font across UI text and headings.
+- **The page as a network diagram**: a black and white sequence diagram behind the content follows the scroll, from the visitor's own connection to a GitHub Actions release.
 - **Scroll-triggered reveal animations**, with an active-section highlight in the navigation.
 - **Glowing wordmark footer**: an outlined name that lights up around the cursor and drifts on its own when idle.
 - **Projects, services, stack, experience and FAQ sections**, all driven by one data file (`src/data.js`).
@@ -122,6 +123,7 @@ src/
   assets/          images and fonts
   data.js          all site content: links, projects, experience, FAQ
   hooks.js         scroll reveal, active section, scroll state
+  wire.js          geometry and script of the network diagram behind the page
   index.css        fonts, base styles and animations
 index.html         meta tags and structured data
 ```

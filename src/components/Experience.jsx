@@ -196,7 +196,7 @@ export default function Experience() {
 
       <ol className="m-0 mt-12 flex list-none flex-col gap-4 p-0 md:mt-16">
         {experience.map((c, i) => (
-          <li key={c.company} data-reveal style={{ '--i': i }} className="rounded-2xl bg-surface p-6 shadow-lift md:p-8 lg:p-10">
+          <li key={c.company} data-reveal style={{ '--i': i }} className="company rounded-2xl bg-surface p-6 shadow-lift md:p-8 lg:p-10">
             <header className="flex flex-wrap items-center gap-4 border-b border-line pb-6 md:pb-8">
               <IconTile className="size-11 rounded-2xl md:size-12 font-display text-[15px] tracking-tight">{c.monogram}</IconTile>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
